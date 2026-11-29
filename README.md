@@ -9,7 +9,7 @@ Website of Kumokage GmbH, Zürich: <https://kumokage.com>.
   - `www.kumokage.com/*` → 301 to `https://kumokage.com/*`
   - `/` → 302 to `/en`, `/de` or `/it`, picked from `Accept-Language`
   - security headers (CSP, HSTS, `nosniff`, frame denial) on every response, and immutable caching for hashed `/_next/static/` files
-- Brand: Washi `#F6F4EF`, Sumi ink `#212832`, Kage slate `#4E5D6C`, Aizome indigo `#2F5D8A`; the designer's mark (Wolke F) in `public/kumokage-mark.svg`.
+- Brand: Dark Sumi ink (`#0e1217`) default on first visit with a Washi (`#f6f4ef`) light toggle persisted in `localStorage`, Kage slate, Aizome indigo (`#8fb4db` dark / `#2f5d8a` light); the designer's mark (Wolke F) in `public/kumokage-mark-dark.svg` and `public/kumokage-mark.svg`.
 
 ## Develop
 
@@ -38,10 +38,13 @@ The Worker owns the custom domains `kumokage.com` and `www.kumokage.com`; wrangl
 | Path | What it is |
 |---|---|
 | `/en`, `/de`, `/it` | Company home page |
-| `/{locale}/legal` | Legal notice (Impressum) and privacy notice for the website |
+| `/{locale}/trust` | Swiss B2B supplier facts (UID/MWST, active IT PI cover) and security & data-handling statement |
+| `/{locale}/work/{slug}` | Anonymised case notes (`edge-security-migration`, `live-failover-drill`, `compliance-archive-incident-response`, `governed-agentic-platform`) |
+| `/{locale}/legal` | Legal notice (Impressum) and Swiss nDSG privacy notice for the website |
 | `/privacy` | Privacy policy of the **Workspace MCP Servers** Google OAuth app (English). Google Auth Platform branding points here: keep the path and the wording. |
 | `/workspace-mcp` | Description of the Workspace MCP Servers app (English) |
 | `/Kumokage-Capability-Statement.pdf` | Two-page capability statement (English) |
+| `/Kumokage-Leistungsprofil.pdf` | Two-page capability statement (Swiss German) |
 | `/logo.svg` | Logo at the path the former home page used |
 
 ## Content rules

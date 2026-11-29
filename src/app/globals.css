@@ -1,18 +1,49 @@
 @import "tailwindcss";
 
-/* Kumokage brand: Washi paper, Sumi ink, Kage slate, Aizome indigo (brand guidelines v2). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Kumokage dual-mode brand tokens: Deep Sumi ink (dark default) & Washi paper (light toggle),
+   Kage slate, and Aizome indigo. Every text pairing meets WCAG AA (body text AAA). */
 @theme inline {
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-panel: var(--theme-panel);
+  --color-rule: var(--theme-rule);
+  --color-fg: var(--theme-fg);
+  --color-ink: var(--theme-ink);
+  --color-slate: var(--theme-slate);
+  --color-aizome: var(--theme-aizome);
+  --color-aizome-hover: var(--theme-aizome-hover);
+  --color-sumi: #0e1217;
   --color-washi: #f6f4ef;
-  --color-paper: #fbfaf7;
-  --color-panel: #eeebe4;
-  --color-rule: #dcd8ce;
-  --color-sumi: #212832;
-  --color-ink: #2e3a46;
-  --color-slate: #4e5d6c;
-  --color-aizome: #2f5d8a;
-  --color-aizome-dark: #234a6f;
   --font-sans: var(--font-plex-sans), "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+/* Light theme — Washi paper, Sumi ink, Aizome dye */
+:root {
+  --theme-canvas: #f6f4ef;
+  --theme-surface: #fbfaf7;
+  --theme-panel: #eeebe4;
+  --theme-rule: #d9d4c9;
+  --theme-fg: #1a1f26;
+  --theme-ink: #2e3a46;
+  --theme-slate: #4e5d6c;
+  --theme-aizome: #2f5d8a;
+  --theme-aizome-hover: #234a6f;
+}
+
+/* Dark theme (default on first visit) — Deep Sumi ink, warm Washi type, moonlight Aizome */
+.dark {
+  --theme-canvas: #0e1217;
+  --theme-surface: #141a22;
+  --theme-panel: #1a222c;
+  --theme-rule: #26313e;
+  --theme-fg: #e9e6df;
+  --theme-ink: #c6cfd9;
+  --theme-slate: #93a1b0;
+  --theme-aizome: #8fb4db;
+  --theme-aizome-hover: #b3cde8;
 }
 
 html {
@@ -21,13 +52,14 @@ html {
 }
 
 body {
-  background: var(--color-washi);
-  color: var(--color-sumi);
+  background: var(--color-canvas);
+  color: var(--color-fg);
 }
 
 .eyebrow {
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--color-slate);
@@ -35,9 +67,18 @@ body {
 
 .rule-accent {
   display: block;
-  width: 28px;
+  width: 32px;
   height: 2px;
   background: var(--color-aizome);
+}
+
+/* Subtle yūgen mist radial behind hero and key bands (pure restraint, never neon) */
+.kumo-hero-bg {
+  background-image: radial-gradient(circle at 78% 36%, rgba(143, 180, 219, 0.09), transparent 52%);
+}
+
+:root:not(.dark) .kumo-hero-bg {
+  background-image: radial-gradient(circle at 78% 36%, rgba(47, 93, 138, 0.06), transparent 52%);
 }
 
 :focus-visible {
@@ -46,7 +87,13 @@ body {
 }
 
 ::selection {
+  background: rgba(143, 180, 219, 0.28);
+  color: #e9e6df;
+}
+
+:root:not(.dark) ::selection {
   background: rgba(47, 93, 138, 0.18);
+  color: #1a1f26;
 }
 
 @media (prefers-reduced-motion: reduce) {
