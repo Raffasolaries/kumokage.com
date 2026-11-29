@@ -2,35 +2,68 @@
   "metadata": {
     "title": "Kumokage GmbH · Secure, resilient cloud platforms",
     "template": "%s · Kumokage GmbH",
-    "description": "Zürich-based consultancy for secure, resilient cloud platforms with a focus on AWS: landing zones, information security, Kubernetes platforms, disaster recovery and governed AI on Amazon Bedrock."
+    "description": "Zürich-based consultancy for secure, resilient cloud platforms with a focus on AWS: landing zones, information security, operational resilience, Kubernetes platforms and governed AI on Amazon Bedrock."
   },
   "seo": {
     "home": {
       "title": "Kumokage GmbH · Secure, resilient cloud platforms from Zürich",
-      "description": "Kumokage GmbH designs, secures and runs cloud platforms with a focus on AWS: landing zones and governance, information security and compliance, Kubernetes platforms, multi-region disaster recovery and governed AI. Principal-led, from Zürich."
+      "description": "Kumokage GmbH designs, secures and runs cloud platforms with a focus on AWS: landing zones and governance, information security and compliance, live disaster recovery drills and governed AI. Principal-led from Zürich."
+    },
+    "trust": {
+      "title": "Trust, security & Swiss B2B supplier facts",
+      "description": "How Kumokage GmbH handles client systems and data, Swiss GmbH contracting details (UID CHE-257.027.078 MWST), active professional indemnity insurance and vendor onboarding information."
     },
     "legal": {
       "title": "Legal notice and website privacy",
-      "description": "Legal notice of Kumokage GmbH, Zürich (UID CHE-257.027.078), and how this website handles personal data."
+      "description": "Legal notice of Kumokage GmbH, Zürich (UID CHE-257.027.078 MWST), and how this website handles personal data under Swiss nDSG."
     }
   },
   "nav": {
     "services": "Services",
+    "offers": "Engagements",
     "work": "Work",
+    "trust": "Trust & B2B",
     "founder": "Founder",
     "contact": "Contact",
     "main": "Main navigation",
     "skip": "Skip to content",
     "language": "Language",
-    "home": "Kumokage GmbH, home"
+    "home": "Kumokage GmbH, home",
+    "menu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
-    "eyebrow": "Kumokage GmbH · Zürich, Switzerland",
+    "eyebrow": "Kumokage GmbH · Zürich, Switzerland · UID CHE-257.027.078 MWST",
     "title": "Secure, resilient cloud platforms.",
-    "lead": "AWS-first cloud architecture, information security and AI systems: designed, built and proven by the architect who owns them.",
+    "lead": "AWS-first cloud architecture, information security and governed AI: designed, built and proven by the principal architect who owns them.",
     "ctaContact": "Talk to the architect",
     "ctaPdf": "Capability statement (PDF)",
-    "markAlt": "Kumokage mark: a cloud and its shadow"
+    "markAlt": "Kumokage crest: a cloud and its shadow",
+    "trust1": "AWS SA Professional · Security Specialty",
+    "trust2": "AWS Certification SME",
+    "trust3": "Swiss GmbH · Active IT PI Insurance"
+  },
+  "swiss": {
+    "eyebrow": "Built for Switzerland",
+    "title": "Engineered for regulated and high-uptime Swiss environments.",
+    "trustLink": "Security & B2B supplier facts",
+    "items": {
+      "finma": {
+        "tag": "FINMA Circ. 2023/1 · DORA",
+        "title": "Operational resilience backed by proof",
+        "text": "Live multi-region failover drills, immutable S3 Object Lock compliance archives, and peer-reviewed Terraform guardrails that give technical and audit teams verifiable evidence rather than slideware."
+      },
+      "residency": {
+        "tag": "Swiss nDSG · eu-central-2",
+        "title": "Swiss data residency & zero static keys",
+        "text": "AWS Zürich (eu-central-2) architecture, customer-managed KMS encryption, Entra ID or Google Workspace federation, and credential-less OIDC CI/CD pipelines across every account."
+      },
+      "regions": {
+        "tag": "Zürich · Zug · Ticino",
+        "title": "Direct Swiss GmbH delivery, English & Italian",
+        "text": "Company-to-company contracting through a registered Zürich GmbH with active Swiss IT professional indemnity cover — serving international teams in Zürich and Zug as well as Italian-speaking firms in Ticino."
+      }
+    }
   },
   "services": {
     "eyebrow": "What we do",
@@ -49,8 +82,8 @@
         "text": "Production EKS and ECS platforms with GitOps and Karpenter, Aurora and Valkey data tiers, multi-region disaster recovery designed as code and validated in live failover drills."
       },
       "ai": {
-        "title": "AI systems",
-        "text": "Governed agentic platforms on Amazon Bedrock AgentCore: RAG with cited sources, agents that review merge requests and recommend while people change production, credential-less OIDC delivery."
+        "title": "Governed AI systems",
+        "text": "Production agentic platforms on Amazon Bedrock AgentCore: RAG with cited sources, agents that review merge requests and recommend while people change production, credential-less OIDC delivery."
       },
       "leadership": {
         "title": "Leadership & enablement",
@@ -63,13 +96,72 @@
     "principalLabel": "Principal",
     "principal": "Raffaele Sollecito, Founder & Managing Director",
     "companyLabel": "Company",
-    "company": "Kumokage GmbH, Zürich · UID CHE-257.027.078 · founded 2026",
+    "company": "Kumokage GmbH, Zürich · UID CHE-257.027.078 MWST · founded 2026",
+    "insuranceLabel": "B2B & Insurance",
+    "insurance": "Direct Swiss GmbH invoicing; active Swiss IT professional indemnity & general liability cover",
     "platformsLabel": "Cloud platforms",
-    "platforms": "AWS today, with identity federated to Microsoft Entra ID and Google Workspace. Microsoft Azure, Google Cloud and Alibaba Cloud planned.",
+    "platforms": "AWS today, federated with Microsoft Entra ID and Google Workspace. Microsoft Azure, Google Cloud and Alibaba Cloud planned.",
     "languagesLabel": "Working languages",
-    "languages": "English, Italian",
+    "languages": "English, Italian (German in progress)",
     "servingLabel": "Serving",
-    "serving": "Switzerland and Europe"
+    "serving": "Switzerland (Zürich, Zug, Ticino) and Europe"
+  },
+  "offers": {
+    "eyebrow": "How we engage",
+    "title": "Concrete, scoped entry points — or accountable ongoing ownership.",
+    "subtitle": "Fixed-scope engagements start with clear boundaries, acceptance criteria and knowledge transfer. Every proposal is scoped after a 30-minute technical call.",
+    "deliverableLabel": "Deliverable",
+    "inquire": "Scope this engagement",
+    "items": {
+      "review": {
+        "stage": "01 · Assess",
+        "duration": "2–3 weeks · Fixed scope",
+        "title": "AWS Security & Resilience Review",
+        "text": "Independent deep-dive across identity, multi-account guardrails, network perimeter, data protection, DR readiness and CI credentials.",
+        "deliverable": "Findings dossier mapped to business risk plus a prioritised 90-day remediation plan.",
+        "subject": "Kumokage — AWS Security & Resilience Review"
+      },
+      "drill": {
+        "stage": "02 · Prove",
+        "duration": "2–4 weeks · Fixed scope",
+        "title": "Live Failover Drill & Evidence Pack",
+        "text": "Turn disaster recovery assumptions into tested code for EKS, Aurora, Valkey and backups — supporting operational resilience reviews.",
+        "deliverable": "Parameterised DR runbook as code, supervised game day and auditor-ready evidence pack.",
+        "subject": "Kumokage — Live Failover Drill & Evidence Pack"
+      },
+      "landing": {
+        "stage": "03 · Build",
+        "duration": "4–6 weeks · Fixed scope",
+        "title": "AWS Landing Zone Foundation",
+        "text": "Multi-account AWS foundation with Control Tower, SCPs, Security Hub, centralised logging and Entra ID or Google Workspace federation.",
+        "deliverable": "Terraform or CDK foundation with peer-reviewed guardrails and handover documentation.",
+        "subject": "Kumokage — AWS Landing Zone Foundation"
+      },
+      "edge": {
+        "stage": "04 · Harden",
+        "duration": "1–3 weeks / per zone",
+        "title": "Edge Security & Credential-less Delivery",
+        "text": "Migrate production zones from Cloudflare or Akamai to CloudFront, WAFv2 and Shield Advanced, or remove static AWS keys via GitLab/GitHub OIDC.",
+        "deliverable": "Rollout plan with rollback, IaC modules, cost tuning and zero long-lived CI keys.",
+        "subject": "Kumokage — Edge Security & Credential-less Delivery"
+      },
+      "ai": {
+        "stage": "05 · Govern AI",
+        "duration": "6–8 weeks · Fixed scope",
+        "title": "Governed Agentic Engineering Pilot",
+        "text": "Deploy an internal developer or compliance assistant on Amazon Bedrock AgentCore with strict least privilege and human-in-the-loop production gates.",
+        "deliverable": "Working Bedrock AgentCore pilot with cited RAG, OIDC deployment and governance boundaries.",
+        "subject": "Kumokage — Governed Agentic Engineering Pilot"
+      },
+      "retainer": {
+        "stage": "06 · Run & Enable",
+        "duration": "Monthly / 1-day lab",
+        "title": "Fractional Principal Architect & Workshops",
+        "text": "An accountable principal architect embedded with your team for architecture reviews and hard decisions — or a hands-on CloudFront/WAF & security lab.",
+        "deliverable": "Dedicated monthly architecture cadence, design reviews and practical team upskilling.",
+        "subject": "Kumokage — Fractional Principal Architect / Workshop"
+      }
+    }
   },
   "record": {
     "eyebrow": "Track record of our founder, 2023–2026",
@@ -91,10 +183,12 @@
         "text": "email domains hardened with SPF, DKIM and DMARC after a brand-impersonation attack"
       }
     },
-    "drill": "Multi-region disaster recovery for EKS, Aurora and Valkey built as one parameter-driven workflow and validated in a live failover drill."
+    "drill": "Multi-region disaster recovery for EKS, Aurora and Valkey built as one parameter-driven workflow and validated in a live failover drill.",
+    "drillLink": "Read the failover drill case note"
   },
   "work": {
     "eyebrow": "Selected engagements led by our founder",
+    "title": "Proven in production, documented without breaking confidentiality.",
     "note": "Current clients are described, not named. Work before October 2026 was delivered through Aspect Solutions Unipessoal Lda or as an employee or contractor of the firms named.",
     "items": {
       "gaming": {
@@ -129,17 +223,77 @@
       }
     }
   },
-  "engage": {
-    "eyebrow": "How we engage",
+  "cases": {
+    "readNote": "Case note",
+    "backLink": "All engagements",
+    "metaClient": "Client profile",
+    "metaPeriod": "Period",
+    "metaOutcome": "Measured result",
+    "sectionContext": "Context & constraints",
+    "sectionArchitecture": "Architecture & execution",
+    "sectionOutcome": "Measured outcomes",
+    "sectionSwiss": "Why this matters in Switzerland",
+    "sectionStack": "Stack",
+    "confidentialityNote": "Client names are withheld in accordance with contractual confidentiality clauses. Work prior to October 2026 was delivered personally by Raffaele Sollecito through Aspect Solutions Unipessoal Lda.",
+    "ctaTitle": "Facing a similar architecture or resilience challenge?",
+    "ctaText": "Speak directly with Raffaele Sollecito. We can scope an assessment or fixed-scope delivery after a 30-minute technical conversation.",
+    "ctaButton": "Discuss this pattern",
+    "ctaTrust": "Security & Swiss B2B facts",
+    "moreTitle": "More case notes",
     "items": {
-      "assess": { "title": "Assess", "text": "a fixed-price review of security, landing zone or DR readiness, with a prioritised plan." },
-      "build": { "title": "Build", "text": "fixed-scope delivery of landing zones, migrations, DR, CI/CD or AI platforms." },
-      "run": { "title": "Run", "text": "a monthly architecture retainer, an accountable architect for your AWS estate." },
-      "workshops": { "title": "Workshops", "text": "hands-on sessions for engineering teams." }
+      "edge-security-migration": {
+        "tag": "Edge Security · Cost Control",
+        "title": "Migrating seven live production zones from Cloudflare to AWS CloudFront, WAFv2 and Shield Advanced",
+        "summary": "Zone-by-zone edge consolidation for high-traffic live game titles, delivered on budget with Origin Shield cost tuning and team enablement.",
+        "client": "Global mobile & web gaming publisher (via consulting partner)",
+        "period": "Mar 2026 – present",
+        "metric": "7 zones migrated on budget · ≈USD 6.4k/mo Origin Shield savings",
+        "context": "Three live game titles ran across six EKS clusters and eleven Aurora clusters behind an external Cloudflare edge layer. The organisation needed to consolidate edge security, TLS management, DDoS protection and DNS onto AWS-native tooling without disrupting active player traffic or overshooting budget.",
+        "architecture": "Designed and implemented reusable Terraform modules covering Route 53, ACM certificates, CloudFront distributions, Origin Shield, AWS WAFv2 managed and custom rulesets, and AWS Shield Advanced protections. Executed the migration zone by zone with explicit rollback paths, traffic validation and change-management sign-off, followed by a 12-exercise hands-on CloudFront and WAF workshop for 12 internal engineers.",
+        "outcome": "All seven production zones moved onto CloudFront, WAFv2 and Shield Advanced on budget. Origin Shield tuning reduced origin-fetch load with estimated savings of about USD 6.4k per month, and internal engineers gained practical ownership of WAF rule changes and edge operations.",
+        "swissRelevance": "Swiss SaaS, gaming, e-commerce and financial platforms consolidating vendors for FINMA/DORA third-party concentration risk and predictable cloud spend can apply the exact same zone-by-zone, IaC-driven migration pattern."
+      },
+      "live-failover-drill": {
+        "tag": "Operational Resilience · DR",
+        "title": "Multi-region disaster recovery for EKS, Aurora and Valkey — validated in a live failover drill",
+        "summary": "A single parameter-driven Terraform disaster recovery workflow turning paper DR assumptions into tested recovery evidence.",
+        "client": "Global mobile & web gaming publisher (via consulting partner)",
+        "period": "2026",
+        "metric": "Live failover drill validated · Vault Lock multi-region backups",
+        "context": "Running stateful databases, caches, Kubernetes clusters and CI infrastructure across multiple accounts creates hidden recovery dependencies. Paper DR plans routinely fail under real stress because IAM permissions, DNS cutovers, backup locks and secret dependencies drift over time.",
+        "architecture": "Engineered a unified, parameter-driven Terraform disaster recovery platform orchestrating Amazon EKS, Amazon Aurora, Amazon ElastiCache (Valkey) and CI hosts across regions. Paired the failover workflow with multi-region AWS Backup protected by Vault Lock so recovery points remain immutable against accidental deletion or ransomware.",
+        "outcome": "Executed and validated the architecture in a live failover drill rather than a tabletop walkthrough. The drill surfaced real operational friction before an incident could, leaving behind repeatable IaC runbooks and concrete execution evidence.",
+        "swissRelevance": "Directly maps to FINMA Circular 2023/1 and DORA requirements for severe-but-plausible scenario testing, disruption tolerances and verifiable resilience evidence."
+      },
+      "compliance-archive-incident-response": {
+        "tag": "Regulated Fintech · Security Operations",
+        "title": "Immutable 7-year compliance archive and P1 brand-impersonation containment",
+        "summary": "WORM email archiving on S3 Object Lock cutting licensing costs by roughly half, paired with rapid P1 email-security hardening across ten domains.",
+        "client": "FCA-regulated fintech group",
+        "period": "Aug 2023 – present",
+        "metric": "≈51% licensing cut (~USD 12k/yr) · 10 domains hardened",
+        "context": "An FCA-regulated fintech group faced two parallel pressures: retaining seven years of immutable communications for dormant employee accounts without paying recurring enterprise mailbox licences, and responding immediately to an active P1 brand-impersonation attack targeting external trust.",
+        "architecture": "Built an immutable 7-year compliance archive on Amazon S3 Object Lock with KMS encryption, migrating 218’000 messages across 97 dormant identities while preserving audit integrity inside a Control Tower landing zone federated with Google Workspace SSO. In parallel, led the P1 incident containment, audited DNS and mail flows across ten domains, enforced strict SPF, DKIM and DMARC alignment, and migrated legacy Microsoft 365 workloads onto Google Workspace.",
+        "outcome": "Cut ongoing mailbox licensing costs by approximately 51% (roughly USD 12k per year) while strengthening regulatory retention posture. Contained the impersonation campaign and locked down email authentication across all ten corporate domains.",
+        "swissRelevance": "Swiss financial services, asset managers and regulated SMEs carry strict statutory retention duties (OR / GeBüV / FINMA) and are high-value targets for domain spoofing; S3 Object Lock and strict DMARC deliver measurable savings and audit-ready protection."
+      },
+      "governed-agentic-platform": {
+        "tag": "Governed AI · Multi-Account OIDC",
+        "title": "AI-native internal developer platform on Amazon Bedrock AgentCore across eleven AWS accounts",
+        "summary": "Multi-agent developer workflows where agents review merge requests and cite sources while humans keep exclusive control over production changes.",
+        "client": "Global semiconductor & IoT technology company (via UK staffing partner)",
+        "period": "Jul 2025 – present",
+        "metric": "11 AWS accounts via OIDC · 23 repositories & 7 apps governed",
+        "context": "Engineering teams wanted generative-AI automation for repository discovery, architecture compliance checks and knowledge retrieval across a legacy SVN and modern GitLab estate — without introducing static AWS credentials, shadow AI data leaks or autonomous agents modifying production.",
+        "architecture": "Led the architecture and hands-on implementation of a production agentic platform on Amazon Bedrock AgentCore, Lambda, EventBridge and DynamoDB. Enforced strict 'agents recommend, people change production' boundaries: agents gate GitLab merge requests and answer with cited sources, while DEV/TEST/PROD deployments run exclusively via Python AWS CDK and cross-account GitLab OIDC deploy roles across eleven AWS accounts, federated with Cognito and Microsoft Entra ID.",
+        "outcome": "Delivered governed multi-agent engineering capabilities across 23 repositories and 7 generated applications with zero long-lived static deploy keys, full security remediation of AWS Security Agent findings, and clean SVN-to-GitLab modernisation.",
+        "swissRelevance": "Swiss industrial, IoT and financial enterprises want AI productivity without losing auditability or risking compliance breaches. Keeping models inside governed AWS boundaries with OIDC and human approval gates resolves CISO blockers."
+      }
     }
   },
   "how": {
     "eyebrow": "How we work",
+    "title": "Quiet operations built on verifiable discipline.",
     "items": {
       "code": "Everything as code (Terraform, CDK), peer-reviewed and plan-gated.",
       "change": "Changes through your change management.",
@@ -148,10 +302,20 @@
       "docs": "Documentation and knowledge transfer included."
     }
   },
+  "trustCard": {
+    "eyebrow": "Swiss B2B & Due Diligence",
+    "title": "Ready for enterprise procurement and Swiss sourcing firms.",
+    "text": "Clear company-to-company contracting through a Zürich GmbH, active Swiss IT professional indemnity cover and a documented security & data-handling posture.",
+    "fact1": "UID & VAT: CHE-257.027.078 MWST (HR Zürich)",
+    "fact2": "Active Swiss IT PI & general liability insurance",
+    "fact3": "Zero static keys · isolated per-client vaults & workspaces",
+    "cta": "View Trust & B2B Facts"
+  },
   "founder": {
     "eyebrow": "Founder",
     "name": "Raffaele Sollecito",
     "role": "Founder & Managing Director · Principal Cloud Solutions Architect",
+    "portraitAlt": "Raffaele Sollecito, Founder and Principal Cloud Solutions Architect at Kumokage GmbH",
     "bio": "Raffaele leads every Kumokage engagement as the accountable architect. He has more than ten years in software engineering, seven of them on AWS: as an independent principal architect, a cloud architect for a European institution through PwC Luxembourg, a cloud solutions architect at Volkswagen Digital Solutions, a solutions architect at ITnet and an AWS DevOps engineer at Tantosvago.",
     "certsTitle": "AWS certifications",
     "rolesTitle": "AWS programme roles",
@@ -168,21 +332,124 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Talk to the architect, not a sales team.",
-    "text": "Tell us about your AWS estate and what has to stay up. You will hear back from the architect who would do the work.",
-    "email": "Email",
+    "text": "Tell us about your AWS estate and what has to stay up. You will hear back directly from the principal architect who would do the work.",
+    "steps": {
+      "reply": {
+        "title": "Direct reply",
+        "text": "Response within one business day from Raffaele Sollecito."
+      },
+      "call": {
+        "title": "30-min scoping call",
+        "text": "Clarify architecture goals, constraints, timeline and fit."
+      },
+      "nda": {
+        "title": "NDA before depth",
+        "text": "Mutual NDA and written scope before any account details are shared."
+      }
+    },
+    "email": "Direct email",
+    "copyEmail": "Copy",
+    "copiedEmail": "Copied",
+    "generalEmail": "General & legal",
     "linkedin": "Kumokage GmbH on LinkedIn",
-    "pdf": "Capability statement (PDF, 2 pages)",
-    "languages": "Working languages: English and Italian.",
-    "serving": "Serving clients in Switzerland and across Europe."
+    "pdfEn": "Capability statement (PDF, English)",
+    "pdfDe": "Leistungsprofil (PDF, Deutsch)",
+    "languages": "Working languages: English and Italian (German in progress).",
+    "serving": "Serving clients in Switzerland and across Europe.",
+    "partnerTitle": "Swiss agencies & delivery partners",
+    "partnerText": "Seeking a principal AWS architect on a direct Swiss GmbH B2B subcontracting basis?",
+    "partnerLink": "Supplier facts, UID/MWST & security statement"
   },
   "footer": {
-    "tagline": "Secure, resilient cloud platforms.",
+    "tagline": "Secure, resilient cloud platforms — principal-led from Zürich.",
+    "trust": "Trust & B2B",
+    "pdf": "Capability statement (PDF)",
     "legal": "Legal notice",
     "privacy": "Privacy",
-    "mcpPrivacy": "Workspace MCP privacy policy",
-    "mcp": "Workspace MCP Servers",
     "linkedin": "LinkedIn",
     "rights": "All rights reserved."
+  },
+  "trust": {
+    "eyebrow": "Trust, Security & Procurement",
+    "title": "Swiss B2B supplier facts & data-handling posture.",
+    "lead": "Built for Swiss enterprise procurement teams, CISOs, and specialist contracting partners evaluating Kumokage GmbH for direct company-to-company delivery.",
+    "ctaPdfEn": "Capability statement (PDF, EN)",
+    "ctaPdfDe": "Leistungsprofil (PDF, DE)",
+    "ctaRegister": "Commercial register extract",
+    "supplier": {
+      "eyebrow": "Company & Contracting",
+      "title": "Verified Swiss GmbH supplier profile",
+      "subtitle": "All statutory entries below are verifiable via the Commercial Register of the Canton of Zürich and the Federal UID Register.",
+      "country": "Switzerland",
+      "rows": {
+        "entity": {
+          "label": "Legal entity",
+          "value": "Kumokage GmbH (registered translations: Kumokage Sàrl · Kumokage Sagl · Kumokage LLC), Swiss limited liability company, founded October 2026, share capital CHF 20’000 fully paid in."
+        },
+        "uid": {
+          "label": "UID & Swiss VAT",
+          "value": "CHE-257.027.078 MWST"
+        },
+        "register": {
+          "label": "Commercial register",
+          "value": "Handelsregisteramt des Kantons Zürich, entered 12 October 2026"
+        },
+        "address": {
+          "label": "Registered office",
+          "value": "Zürich"
+        },
+        "structure": {
+          "label": "B2B contracting model",
+          "value": "Direct company-to-company (B2B) service agreements and fixed-scope SOWs. Sole shareholder and managing director (Einzelunterschrift) employed by Kumokage GmbH under Swiss social insurance (AHV/IV/EO/ALV, UVG, BVG) — removing sole-trader Scheinselbständigkeit risk for clients."
+        },
+        "insurance": {
+          "label": "Professional indemnity & liability",
+          "value": "Active Swiss IT professional indemnity (Berufshaftpflicht) and general liability insurance in force via Markel Insurance SE (exali). Bilingual German/English certificate of insurance provided during vendor onboarding."
+        },
+        "languages": {
+          "label": "Delivery & languages",
+          "value": "Remote-first from Zürich with onsite workshops and meetings in Zürich, Zug, Basel, Bern and Ticino by agreement. Working languages: English and Italian (German in progress)."
+        }
+      }
+    },
+    "security": {
+      "eyebrow": "Security & Data Handling",
+      "title": "How Kumokage handles client access, code and data",
+      "subtitle": "We apply the same zero-trust and auditability standards internally that we architect for regulated clients.",
+      "items": {
+        "access": {
+          "title": "Zero static credentials & MFA everywhere",
+          "text": "Access to client AWS estates uses federated SSO (IAM Identity Center / Entra ID / Google Workspace) or short-lived OIDC / AssumeRole sessions. We do not generate or store long-lived IAM access keys."
+        },
+        "isolation": {
+          "title": "Strict per-client isolation",
+          "text": "Every client engagement runs in an isolated development workspace with a dedicated per-client 1Password vault, isolated Git credentials and separate memory/document boundaries. Client artefacts are never mixed across engagements."
+        },
+        "residency": {
+          "title": "Customer-controlled data residency",
+          "text": "Client infrastructure, backups and logs stay strictly inside the client's chosen AWS accounts and regions (such as eu-central-2 Zürich or eu-central-1 Frankfurt), encrypted with customer-managed KMS keys."
+        },
+        "ai": {
+          "title": "Governed AI: agents recommend, people change production",
+          "text": "We never feed client confidential data into public model-training pipelines. Any AI-assisted engineering or Bedrock AgentCore workflow operates under explicit client approval, zero-retention enterprise terms and mandatory human review before production changes."
+        },
+        "change": {
+          "title": "Change management & least privilege",
+          "text": "Infrastructure is delivered as peer-reviewed Terraform or AWS CDK code with plan-gated CI/CD, executed through the client's existing pull-request, ServiceNow or change-advisory process."
+        },
+        "incident": {
+          "title": "Confidentiality & clean offboarding",
+          "text": "Mutual NDA before technical discovery. At engagement close, documentation and runbooks are handed over in full and all local client credentials, sessions and temporary workspaces are revoked and purged."
+        }
+      }
+    },
+    "onboarding": {
+      "eyebrow": "Vendor Onboarding",
+      "title": "Need our certified register extract, insurance certificate or NDA?",
+      "text": "We keep bank details, insurance certificates and statutory extracts off public pages and deliver them promptly over a secure channel once vendor qualification begins.",
+      "cta": "Request onboarding pack",
+      "legalLink": "Read legal notice & website privacy"
+    }
   },
   "legal": {
     "eyebrow": "Legal",
@@ -194,22 +461,23 @@
     "directorLabel": "Managing director",
     "registerLabel": "Commercial register",
     "register": "Commercial Register of the Canton of Zürich",
-    "uidLabel": "Company ID (UID)",
+    "uidLabel": "Company ID & VAT (UID / MWST)",
     "extract": "Register extract",
     "contactLabel": "Contact",
     "liabilityTitle": "Liability",
     "liability": "We take care that the information on this website is accurate and up to date, but we cannot guarantee it. Links to other websites are provided for convenience; their operators are responsible for their content.",
     "copyrightTitle": "Copyright",
     "copyright": "Text, logo and images on this website belong to Kumokage GmbH unless stated otherwise.",
-    "privacyTitle": "Privacy on this website",
-    "privacy1": "This website sets no cookies, uses no analytics or tracking, and loads nothing from third parties.",
-    "privacy2": "It is hosted on Cloudflare, which processes technical request data, such as IP addresses, to deliver the site and protect it from attacks. Cloudflare may process this data outside Switzerland, including in the United States.",
-    "privacy3": "If you email us, we use your message and contact details only to reply and, if we work together, to run the engagement. Our email runs on Google Workspace.",
-    "privacy4": "The controller is Kumokage GmbH, at the address above. You can ask for access to, correction or deletion of your personal data at any time.",
+    "privacyTitle": "Privacy on this website (Swiss nDSG / FADP)",
+    "privacy1": "This website sets no cookies, uses no third-party analytics or advertising trackers, and loads no external fonts or scripts from third parties. Your dark/light theme choice is stored solely in your browser's localStorage and never leaves your device.",
+    "privacy2": "This site is hosted on Cloudflare, which processes technical request data (such as IP address, timestamp and requested path) to deliver the website reliably and protect it against attacks.",
+    "privacy3": "If you contact us by email, we process your message and contact details solely to reply and, where applicable, to prepare or perform a client engagement. Our corporate email is operated on Google Workspace and retained only as long as required for communication or statutory Swiss archiving obligations (Art. 958f OR).",
+    "privacySafeguards": "Cross-border disclosures (Art. 16 nDSG): Cloudflare and Google may process technical or email data outside Switzerland, including in the EEA and the United States. Transfers to the United States rely on the Swiss–U.S. Data Privacy Framework and Standard Contractual Clauses approved by the Swiss Federal Data Protection and Information Commissioner (FDPIC).",
+    "privacy4": "The controller is Kumokage GmbH, at the address above. Under the Swiss Federal Act on Data Protection (nDSG), you may request access to, correction or deletion of your personal data at any time by writing to",
     "cloudflarePolicy": "Cloudflare privacy policy",
     "mcpTitle": "Workspace MCP Servers",
-    "mcp": "Our private Workspace MCP Servers tool has its own privacy policy.",
-    "updated": "Last updated: 23 October 2026"
+    "mcp": "Our private internal Workspace MCP Servers tool has its own description and Google API privacy policy (English):",
+    "updated": "Last updated: 29 November 2026"
   },
   "common": {
     "english": "English"

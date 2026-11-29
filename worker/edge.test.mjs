@@ -25,10 +25,12 @@ test("pickLocale honours order and q-values", () => {
   assert.equal(pickLocale("de;q=0,it"), "it");
 });
 
-test("www redirects to the apex with the path and query", async () => {
-  const res = await get("https://www.kumokage.com/de/legal?x=1");
-  assert.equal(res.status, 301);
-  assert.equal(res.headers.get("location"), "https://kumokage.com/de/legal?x=1");
+test("www and .ch domains redirect to the canonical apex with path and query", async () => {
+  for (const host of ["www.kumokage.com", "kumokage.ch", "www.kumokage.ch"]) {
+    const res = await get(`https://${host}/de/trust?ref=ch`);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), "https://kumokage.com/de/trust?ref=ch");
+  }
 });
 
 test("root redirects to the visitor's language without caching", async () => {
@@ -43,6 +45,7 @@ test("assets get security headers; hashed files are immutable", async () => {
   const page = await get("https://kumokage.com/privacy");
   assert.equal(page.status, 200);
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) assert.equal(page.headers.get(name), value);
+  assert.ok(page.headers.get("strict-transport-security").includes("preload"));
   const asset = await get("https://kumokage.com/_next/static/chunks/app.js");
   assert.equal(asset.headers.get("cache-control"), "public, max-age=31536000, immutable");
   const missing = await get("https://kumokage.com/nope");

@@ -1,8 +1,20 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Mark } from "@/components/Mark";
+import { CopyEmail } from "@/components/CopyEmail";
 import { CREDENTIALS, badgeUrl } from "@/lib/credentials";
-import { CAPABILITY_STATEMENT, COMPANY, FOUNDER, isLocale, pageMetadata } from "@/lib/site";
+import {
+  CAPABILITY_STATEMENT_DE,
+  CAPABILITY_STATEMENT_EN,
+  CASE_SLUGS,
+  COMPANY,
+  FOUNDER,
+  capabilityStatementFor,
+  isLocale,
+  pageMetadata,
+  type CaseSlug,
+} from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -16,11 +28,19 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const SERVICES = ["landing", "security", "platforms", "ai", "leadership"] as const;
+const SWISS_PILLARS = ["finma", "residency", "regions"] as const;
+const OFFERS = ["review", "drill", "landing", "edge", "ai", "retainer"] as const;
 const RECORD = ["zones", "accounts", "archive", "domains"] as const;
 const WORK = ["gaming", "iot", "fintech", "reevo", "institution"] as const;
-const ENGAGE = ["assess", "build", "run", "workshops"] as const;
 const HOW = ["code", "change", "privilege", "resilience", "docs"] as const;
-const GLANCE = ["principal", "company", "platforms", "languages", "serving"] as const;
+const GLANCE = ["principal", "company", "insurance", "platforms", "languages", "serving"] as const;
+const NEXT_STEPS = ["reply", "call", "nda"] as const;
+
+const WORK_TO_CASE: Partial<Record<(typeof WORK)[number], CaseSlug>> = {
+  gaming: "edge-security-migration",
+  iot: "governed-agentic-platform",
+  fintech: "compliance-archive-incident-response",
+};
 
 const STACKS: Record<(typeof WORK)[number], string[]> = {
   gaming: ["Terraform", "EKS", "Aurora", "CloudFront", "WAFv2", "Shield Advanced", "Valkey", "AWS Backup", "Amazon MQ"],
@@ -30,14 +50,22 @@ const STACKS: Record<(typeof WORK)[number], string[]> = {
   institution: ["AWS Backup", "Network Firewall", "Security Hub", "Config", "StackSets", "CDK", "Step Functions"],
 };
 
-function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
-  return <p className={`eyebrow ${light ? "!text-washi/70" : ""}`}>{children}</p>;
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="eyebrow">{children}</p>;
 }
 
 function DownloadIcon() {
   return (
-    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+    <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
       <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" />
+    </svg>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
     </svg>
   );
 }
@@ -50,64 +78,156 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const certifications = CREDENTIALS.filter((c) => c.kind === "certification");
   const roles = CREDENTIALS.filter((c) => c.kind === "badge");
   const mailto = `mailto:${FOUNDER.email}`;
+  const pdfHref = capabilityStatementFor(locale);
 
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
-          <div>
-            <span className="rule-accent" aria-hidden="true" />
-            <p className="eyebrow mt-4">{t("hero.eyebrow")}</p>
-            <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-sumi sm:text-6xl">
-              {t("hero.title")}
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink sm:text-xl">{t("hero.lead")}</p>
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <a
-                href={mailto}
-                className="inline-flex items-center rounded-md bg-sumi px-6 py-3 text-sm font-medium text-washi transition-colors hover:bg-aizome-dark"
-              >
-                {t("hero.ctaContact")}
-              </a>
-              <a
-                href={CAPABILITY_STATEMENT}
-                className="inline-flex items-center gap-2 rounded-md border border-rule px-6 py-3 text-sm font-medium text-sumi transition-colors hover:border-aizome hover:text-aizome"
-              >
-                <DownloadIcon />
-                {t("hero.ctaPdf")}
-              </a>
+      <section className="kumo-hero-bg relative overflow-hidden">
+        <span
+          aria-hidden="true"
+          lang="ja"
+          className="pointer-events-none select-none absolute -right-4 top-6 hidden text-[14rem] font-light leading-none tracking-[0.12em] text-fg/[0.03] lg:block"
+        >
+          雲影
+        </span>
+        <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-16 sm:px-8 sm:pb-24 sm:pt-24">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
+            <div>
+              <span className="rule-accent" aria-hidden="true" />
+              <p className="eyebrow mt-4">{t("hero.eyebrow")}</p>
+              <h1 className="mt-4 text-4xl font-semibold leading-[1.07] tracking-tight text-fg sm:text-6xl">
+                {t("hero.title")}
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink sm:text-xl">{t("hero.lead")}</p>
+              <div className="mt-10 flex flex-wrap items-center gap-3">
+                <a
+                  href={`/${locale}#contact`}
+                  className="inline-flex items-center gap-2 rounded-md bg-fg px-6 py-3 text-sm font-medium text-canvas transition-colors hover:bg-aizome hover:text-sumi"
+                >
+                  {t("hero.ctaContact")}
+                  <ArrowIcon />
+                </a>
+                <a
+                  href={pdfHref}
+                  className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface/70 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-aizome hover:text-aizome"
+                >
+                  <DownloadIcon />
+                  {t("hero.ctaPdf")}
+                </a>
+              </div>
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-rule/70 pt-6 font-mono text-xs text-slate">
+                <span>{t("hero.trust1")}</span>
+                <span aria-hidden="true" className="text-rule">·</span>
+                <span>{t("hero.trust2")}</span>
+                <span aria-hidden="true" className="text-rule">·</span>
+                <span>{t("hero.trust3")}</span>
+              </div>
+            </div>
+            <div className="flex justify-center lg:justify-end">
+              <Mark alt={t("hero.markAlt")} className="w-full max-w-md drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)]" />
             </div>
           </div>
-          <div className="flex justify-center lg:justify-end">
-            <Mark alt={t("hero.markAlt")} className="w-full max-w-md" />
+        </div>
+      </section>
+
+      {/* Swiss regulated & high-uptime focus */}
+      <section id="switzerland" className="border-t border-rule bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <Eyebrow>{t("swiss.eyebrow")}</Eyebrow>
+              <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+                {t("swiss.title")}
+              </h2>
+            </div>
+            <Link
+              href={`/${locale}/trust`}
+              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-aizome transition-colors hover:text-aizome-hover"
+            >
+              {t("swiss.trustLink")}
+              <ArrowIcon />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {SWISS_PILLARS.map((key) => (
+              <div key={key} className="rounded-lg border border-rule bg-panel/60 p-6">
+                <p className="font-mono text-xs text-aizome">{t(`swiss.items.${key}.tag`)}</p>
+                <h3 className="mt-2.5 text-base font-semibold text-fg">{t(`swiss.items.${key}.title`)}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink">{t(`swiss.items.${key}.text`)}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* What we do + at a glance */}
-      <section id="services" className="border-t border-rule bg-paper">
+      <section id="services" className="border-t border-rule">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
           <Eyebrow>{t("services.eyebrow")}</Eyebrow>
-          <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight sm:text-3xl">{t("services.title")}</h2>
+          <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+            {t("services.title")}
+          </h2>
           <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((key) => (
               <div key={key} className="border-t border-rule pt-5">
-                <h3 className="text-base font-semibold text-sumi">{t(`services.items.${key}.title`)}</h3>
+                <h3 className="text-base font-semibold text-fg">{t(`services.items.${key}.title`)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink">{t(`services.items.${key}.text`)}</p>
               </div>
             ))}
-            <aside className="rounded-lg bg-panel p-6">
+            <aside className="rounded-lg border border-rule bg-surface p-6">
               <Eyebrow>{t("glance.eyebrow")}</Eyebrow>
               <dl className="mt-4 space-y-3 text-sm">
                 {GLANCE.map((key) => (
                   <div key={key}>
-                    <dt className="font-semibold text-sumi">{t(`glance.${key}Label`)}</dt>
+                    <dt className="font-semibold text-fg">{t(`glance.${key}Label`)}</dt>
                     <dd className="text-ink">{t(`glance.${key}`)}</dd>
                   </div>
                 ))}
               </dl>
             </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* Productised Engagement Modules */}
+      <section id="offers" className="border-t border-rule bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <Eyebrow>{t("offers.eyebrow")}</Eyebrow>
+          <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+            {t("offers.title")}
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate">{t("offers.subtitle")}</p>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {OFFERS.map((key) => {
+              const subject = encodeURIComponent(t(`offers.items.${key}.subject`));
+              return (
+                <article
+                  key={key}
+                  className="flex flex-col justify-between rounded-lg border border-rule bg-canvas/80 p-6 transition-colors hover:border-aizome/60"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                      <span className="text-aizome">{t(`offers.items.${key}.stage`)}</span>
+                      <span className="text-slate">{t(`offers.items.${key}.duration`)}</span>
+                    </div>
+                    <h3 className="mt-3 text-base font-semibold text-fg">{t(`offers.items.${key}.title`)}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink">{t(`offers.items.${key}.text`)}</p>
+                    <p className="mt-4 border-t border-rule/70 pt-3 text-xs leading-relaxed text-slate">
+                      <strong className="font-medium text-fg">{t("offers.deliverableLabel")}:</strong>{" "}
+                      {t(`offers.items.${key}.deliverable`)}
+                    </p>
+                  </div>
+                  <a
+                    href={`${mailto}?subject=${subject}`}
+                    className="mt-5 inline-flex items-center gap-1.5 font-mono text-xs text-aizome transition-colors hover:text-aizome-hover"
+                  >
+                    {t("offers.inquire")}
+                    <ArrowIcon />
+                  </a>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -118,54 +238,93 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <Eyebrow>{t("record.eyebrow")}</Eyebrow>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {RECORD.map((key) => (
-              <li key={key} className="rounded-lg bg-panel p-6">
-                <p className="text-4xl font-semibold tracking-tight text-sumi">{t(`record.items.${key}.value`)}</p>
+              <li key={key} className="rounded-lg border border-rule bg-surface p-6">
+                <p className="text-4xl font-semibold tracking-tight text-fg">{t(`record.items.${key}.value`)}</p>
                 <p className="mt-3 text-sm leading-relaxed text-ink">{t(`record.items.${key}.text`)}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-sm text-slate">{t("record.drill")}</p>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-l-2 border-aizome pl-4">
+            <p className="text-sm text-ink">{t("record.drill")}</p>
+            <Link
+              href={`/${locale}/work/live-failover-drill`}
+              className="shrink-0 font-mono text-xs text-aizome transition-colors hover:text-aizome-hover"
+            >
+              {t("record.drillLink")} →
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Selected engagements */}
-      <section id="work" className="border-t border-rule bg-paper">
+      {/* Selected engagements + Case Notes */}
+      <section id="work" className="border-t border-rule bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
           <Eyebrow>{t("work.eyebrow")}</Eyebrow>
+          <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+            {t("work.title")}
+          </h2>
           <p className="mt-3 max-w-3xl text-sm text-slate">{t("work.note")}</p>
-          <ol className="mt-10 divide-y divide-rule border-y border-rule">
-            {WORK.map((key) => (
-              <li key={key} className="grid gap-3 py-8 md:grid-cols-[11rem_1fr] md:gap-8">
-                <p className="text-sm text-slate">{t(`work.items.${key}.period`)}</p>
+
+          {/* Featured Case Note Cards */}
+          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+            {CASE_SLUGS.map((slug) => (
+              <Link
+                key={slug}
+                href={`/${locale}/work/${slug}`}
+                className="group flex flex-col justify-between rounded-lg border border-rule bg-canvas/85 p-6 transition-colors hover:border-aizome/70"
+              >
                 <div>
-                  <h3 className="text-lg font-semibold text-sumi">{t(`work.items.${key}.title`)}</h3>
-                  <p className="mt-1 text-sm text-slate">{t(`work.items.${key}.client`)}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-ink">{t(`work.items.${key}.text`)}</p>
-                  <p className="mt-4 font-mono text-xs text-slate">{STACKS[key].join(" · ")}</p>
+                  <p className="font-mono text-xs text-aizome">{t(`cases.items.${slug}.tag`)}</p>
+                  <h3 className="mt-2 text-lg font-semibold text-fg transition-colors group-hover:text-aizome">
+                    {t(`cases.items.${slug}.title`)}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink">{t(`cases.items.${slug}.summary`)}</p>
                 </div>
-              </li>
+                <div className="mt-5 flex items-center justify-between border-t border-rule/70 pt-3 font-mono text-xs">
+                  <span className="text-slate">{t(`cases.items.${slug}.metric`)}</span>
+                  <span className="text-aizome group-hover:text-aizome-hover">{t("cases.readNote")} →</span>
+                </div>
+              </Link>
             ))}
+          </div>
+
+          {/* Full engagement log */}
+          <ol className="mt-14 divide-y divide-rule border-y border-rule">
+            {WORK.map((key) => {
+              const caseSlug = WORK_TO_CASE[key];
+              return (
+                <li key={key} className="grid gap-3 py-8 md:grid-cols-[11rem_1fr] md:gap-8">
+                  <p className="font-mono text-xs text-slate">{t(`work.items.${key}.period`)}</p>
+                  <div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-lg font-semibold text-fg">{t(`work.items.${key}.title`)}</h3>
+                      {caseSlug ? (
+                        <Link
+                          href={`/${locale}/work/${caseSlug}`}
+                          className="font-mono text-xs text-aizome transition-colors hover:text-aizome-hover"
+                        >
+                          {t("cases.readNote")} →
+                        </Link>
+                      ) : null}
+                    </div>
+                    <p className="mt-1 text-sm text-aizome">{t(`work.items.${key}.client`)}</p>
+                    <p className="mt-4 text-sm leading-relaxed text-ink">{t(`work.items.${key}.text`)}</p>
+                    <p className="mt-4 font-mono text-xs text-slate">{STACKS[key].join(" · ")}</p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </section>
 
-      {/* How we engage / how we work */}
-      <section id="engage" className="border-t border-rule">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 md:grid-cols-2">
-          <div>
-            <Eyebrow>{t("engage.eyebrow")}</Eyebrow>
-            <dl className="mt-6 space-y-4 text-sm leading-relaxed">
-              {ENGAGE.map((key) => (
-                <div key={key}>
-                  <dt className="inline font-semibold text-sumi">{t(`engage.items.${key}.title`)}: </dt>
-                  <dd className="inline text-ink">{t(`engage.items.${key}.text`)}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+      {/* How we work + Trust / B2B Bridge */}
+      <section id="how" className="border-t border-rule">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <Eyebrow>{t("how.eyebrow")}</Eyebrow>
-            <ul className="mt-6 space-y-3 text-sm leading-relaxed text-ink">
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">{t("how.title")}</h2>
+            <ul className="mt-8 space-y-3.5 text-sm leading-relaxed text-ink">
               {HOW.map((key) => (
                 <li key={key} className="flex gap-3">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-aizome" aria-hidden="true" />
@@ -174,35 +333,84 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               ))}
             </ul>
           </div>
+          <aside className="flex flex-col justify-between rounded-lg border border-rule bg-surface p-7">
+            <div>
+              <Eyebrow>{t("trustCard.eyebrow")}</Eyebrow>
+              <h3 className="mt-3 text-xl font-semibold text-fg">{t("trustCard.title")}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink">{t("trustCard.text")}</p>
+              <ul className="mt-5 space-y-2 font-mono text-xs text-slate">
+                <li>· {t("trustCard.fact1")}</li>
+                <li>· {t("trustCard.fact2")}</li>
+                <li>· {t("trustCard.fact3")}</li>
+              </ul>
+            </div>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href={`/${locale}/trust`}
+                className="inline-flex items-center gap-2 rounded-md bg-fg px-4 py-2.5 text-xs font-medium text-canvas transition-colors hover:bg-aizome hover:text-sumi"
+              >
+                {t("trustCard.cta")}
+                <ArrowIcon />
+              </Link>
+              <a
+                href={CAPABILITY_STATEMENT_EN}
+                className="inline-flex items-center gap-1.5 rounded-md border border-rule px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-aizome hover:text-fg"
+              >
+                <DownloadIcon />
+                PDF (EN)
+              </a>
+              <a
+                href={CAPABILITY_STATEMENT_DE}
+                className="inline-flex items-center gap-1.5 rounded-md border border-rule px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-aizome hover:text-fg"
+              >
+                <DownloadIcon />
+                PDF (DE)
+              </a>
+            </div>
+          </aside>
         </div>
       </section>
 
       {/* Founder */}
-      <section id="founder" className="border-t border-rule bg-paper">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
-          <div>
-            <Eyebrow>{t("founder.eyebrow")}</Eyebrow>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">{t("founder.name")}</h2>
-            <p className="mt-1 text-sm font-medium text-aizome">{t("founder.role")}</p>
-            <p className="mt-6 leading-relaxed text-ink">{t("founder.bio")}</p>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-              <a href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer" className="text-aizome hover:text-aizome-dark">
-                {t("founder.linkedin")} ↗
-              </a>
-              <a href={FOUNDER.website} target="_blank" rel="noopener noreferrer" className="text-aizome hover:text-aizome-dark">
-                {t("founder.website")} ↗
-              </a>
-              <a href={FOUNDER.credly} target="_blank" rel="noopener noreferrer" className="text-aizome hover:text-aizome-dark">
-                {t("founder.credly")} ↗
-              </a>
+      <section id="founder" className="border-t border-rule bg-surface">
+        <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.35fr_1fr]">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+            <picture className="shrink-0">
+              <source srcSet="/founder-portrait.webp" type="image/webp" />
+              <img
+                src="/founder-portrait.jpg"
+                alt={t("founder.portraitAlt")}
+                width={880}
+                height={1100}
+                loading="lazy"
+                className="h-44 w-36 rounded-lg border border-rule object-cover sm:h-56 sm:w-44"
+              />
+            </picture>
+            <div>
+              <Eyebrow>{t("founder.eyebrow")}</Eyebrow>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">{t("founder.name")}</h2>
+              <p className="mt-1 text-sm font-medium text-aizome">{t("founder.role")}</p>
+              <p className="mt-5 text-sm leading-relaxed text-ink sm:text-base">{t("founder.bio")}</p>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+                <a href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer" className="text-aizome hover:text-aizome-hover">
+                  {t("founder.linkedin")} ↗
+                </a>
+                <a href={FOUNDER.website} target="_blank" rel="noopener noreferrer" className="text-aizome hover:text-aizome-hover">
+                  {t("founder.website")} ↗
+                </a>
+                <a href={FOUNDER.credly} target="_blank" rel="noopener noreferrer" className="text-aizome hover:text-aizome-hover">
+                  {t("founder.credly")} ↗
+                </a>
+              </div>
             </div>
           </div>
-          <div className="rounded-lg bg-panel p-6 text-sm">
+
+          <div className="rounded-lg border border-rule bg-canvas/80 p-6 text-sm">
             <Eyebrow>{t("founder.certsTitle")}</Eyebrow>
             <ul className="mt-4 space-y-2">
               {certifications.map((c) => (
                 <li key={c.badgeId}>
-                  <a href={badgeUrl(c)} target="_blank" rel="noopener noreferrer" className="text-ink hover:text-aizome">
+                  <a href={badgeUrl(c)} target="_blank" rel="noopener noreferrer" className="text-ink transition-colors hover:text-aizome">
                     {c.name}
                   </a>
                 </li>
@@ -214,14 +422,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <ul className="mt-4 space-y-2">
               {roles.map((c, i) => (
                 <li key={c.badgeId}>
-                  <a href={badgeUrl(c)} target="_blank" rel="noopener noreferrer" className="text-ink hover:text-aizome">
+                  <a href={badgeUrl(c)} target="_blank" rel="noopener noreferrer" className="text-ink transition-colors hover:text-aizome">
                     {c.name}
                   </a>
                   {i === 0 ? <span className="block text-xs text-slate">{t("founder.smeNote")}</span> : null}
                 </li>
               ))}
             </ul>
-            <a href={FOUNDER.credly} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-xs text-slate hover:text-aizome">
+            <a href={FOUNDER.credly} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block font-mono text-xs text-slate hover:text-aizome">
               {t("founder.verify")} ↗
             </a>
           </div>
@@ -231,7 +439,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* The name */}
       <section className="border-t border-rule">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 sm:flex-row sm:items-center sm:gap-12 sm:px-8">
-          <p className="shrink-0 text-5xl font-light tracking-[0.3em] text-slate" lang="ja" aria-hidden="true">
+          <p className="shrink-0 text-5xl font-light tracking-[0.3em] text-aizome/80" lang="ja" aria-hidden="true">
             雲影
           </p>
           <div>
@@ -242,30 +450,75 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       {/* Contact */}
-      <section id="contact" className="bg-sumi text-washi">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 md:grid-cols-[1.4fr_1fr] md:items-end">
+      <section id="contact" className="border-t border-rule bg-surface">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
           <div>
-            <Eyebrow light>{t("contact.eyebrow")}</Eyebrow>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-4xl">{t("contact.title")}</h2>
-            <p className="mt-5 max-w-xl leading-relaxed text-washi/80">{t("contact.text")}</p>
-            <p className="mt-6 text-sm text-washi/60">
+            <Eyebrow>{t("contact.eyebrow")}</Eyebrow>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-fg sm:text-4xl">{t("contact.title")}</h2>
+            <p className="mt-5 max-w-xl leading-relaxed text-ink">{t("contact.text")}</p>
+
+            <ol className="mt-8 grid gap-4 sm:grid-cols-3">
+              {NEXT_STEPS.map((step, i) => (
+                <li key={step} className="rounded-lg border border-rule bg-canvas/80 p-4">
+                  <p className="font-mono text-xs text-aizome">0{i + 1}</p>
+                  <p className="mt-1.5 text-sm font-medium text-fg">{t(`contact.steps.${step}.title`)}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate">{t(`contact.steps.${step}.text`)}</p>
+                </li>
+              ))}
+            </ol>
+
+            <p className="mt-6 text-sm text-slate">
               {t("contact.languages")} {t("contact.serving")}
             </p>
           </div>
-          <div className="space-y-4 text-sm">
-            <div>
-              <p className="text-washi/60">{t("contact.email")}</p>
-              <a href={mailto} className="text-lg font-medium text-washi underline decoration-washi/30 underline-offset-4 hover:decoration-washi">
-                {FOUNDER.email}
-              </a>
+
+          <div className="flex flex-col justify-between gap-6 rounded-lg border border-rule bg-canvas p-7 text-sm">
+            <div className="space-y-5">
+              <div>
+                <p className="eyebrow">{t("contact.email")}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <a
+                    href={mailto}
+                    className="text-lg font-medium text-fg underline decoration-aizome/50 underline-offset-4 transition-colors hover:text-aizome hover:decoration-aizome"
+                  >
+                    {FOUNDER.email}
+                  </a>
+                  <CopyEmail
+                    email={FOUNDER.email}
+                    copyLabel={t("contact.copyEmail")}
+                    copiedLabel={t("contact.copiedEmail")}
+                  />
+                </div>
+                <p className="mt-2 font-mono text-xs text-slate">
+                  {t("contact.generalEmail")}:{" "}
+                  <a href={`mailto:${COMPANY.email}`} className="text-ink hover:text-aizome">
+                    {COMPANY.email}
+                  </a>
+                </p>
+              </div>
+
+              <div className="space-y-2 border-t border-rule/80 pt-5">
+                <a href={COMPANY.linkedin} target="_blank" rel="noopener noreferrer" className="block text-ink transition-colors hover:text-aizome">
+                  {t("contact.linkedin")} ↗
+                </a>
+                <a href={CAPABILITY_STATEMENT_EN} className="flex items-center gap-2 text-ink transition-colors hover:text-aizome">
+                  <DownloadIcon />
+                  {t("contact.pdfEn")}
+                </a>
+                <a href={CAPABILITY_STATEMENT_DE} className="flex items-center gap-2 text-ink transition-colors hover:text-aizome">
+                  <DownloadIcon />
+                  {t("contact.pdfDe")}
+                </a>
+              </div>
             </div>
-            <a href={COMPANY.linkedin} target="_blank" rel="noopener noreferrer" className="block text-washi/80 hover:text-washi">
-              {t("contact.linkedin")} ↗
-            </a>
-            <a href={CAPABILITY_STATEMENT} className="flex items-center gap-2 text-washi/80 hover:text-washi">
-              <DownloadIcon />
-              {t("contact.pdf")}
-            </a>
+
+            <div className="rounded-md border border-rule bg-surface p-4">
+              <p className="font-mono text-xs uppercase tracking-wider text-aizome">{t("contact.partnerTitle")}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-ink">{t("contact.partnerText")}</p>
+              <Link href={`/${locale}/trust`} className="mt-2.5 inline-block font-mono text-xs text-aizome hover:text-aizome-hover">
+                {t("contact.partnerLink")} →
+              </Link>
+            </div>
           </div>
         </div>
       </section>

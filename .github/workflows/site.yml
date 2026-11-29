@@ -102,7 +102,12 @@ jobs:
           check https://kumokage.com/en 200
           check https://kumokage.com/de 200
           check https://kumokage.com/it 200
+          check https://kumokage.com/en/trust 200
+          check https://kumokage.com/de/trust 200
+          check https://kumokage.com/en/work/edge-security-migration 200
+          check https://kumokage.com/en/work/live-failover-drill 200
           check https://kumokage.com/privacy 200
           check https://kumokage.com/workspace-mcp 200
           check https://kumokage.com/Kumokage-Capability-Statement.pdf 200
+          check https://kumokage.com/Kumokage-Leistungsprofil.pdf 200
           check https://www.kumokage.com/en 301

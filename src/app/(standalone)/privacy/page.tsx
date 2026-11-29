@@ -12,8 +12,8 @@ const link = "text-aizome underline decoration-aizome/30 underline-offset-2 hove
 
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-24 pt-14 leading-relaxed text-ink sm:px-8 [&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-sumi [&_p]:mt-2">
-      <h1 className="text-3xl font-semibold tracking-tight text-sumi sm:text-4xl">Privacy policy</h1>
+    <article className="mx-auto max-w-3xl px-5 pb-24 pt-14 leading-relaxed text-ink sm:px-8 [&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-fg [&_p]:mt-2">
+      <h1 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">Privacy policy</h1>
       <p className="text-sm text-slate">Effective 21 October 2026</p>
 
       <p className="!mt-6">

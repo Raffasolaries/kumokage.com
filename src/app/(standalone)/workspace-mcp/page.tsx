@@ -15,7 +15,7 @@ const link = "text-aizome underline decoration-aizome/30 underline-offset-2 hove
 export default function WorkspaceMcpPage() {
   return (
     <article className="mx-auto max-w-3xl px-5 pb-24 pt-14 leading-relaxed text-ink sm:px-8">
-      <h1 className="text-3xl font-semibold tracking-tight text-sumi sm:text-4xl">Workspace MCP Servers</h1>
+      <h1 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">Workspace MCP Servers</h1>
       <p className="mt-6">
         Workspace MCP Servers is a private tool by Kumokage that connects the account owner&apos;s own AI coding assistants (Claude
         Code, Visual Studio Code and GitHub Copilot) to the owner&apos;s own Google accounts, through Google&apos;s official Google

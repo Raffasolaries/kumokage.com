@@ -4,6 +4,13 @@ import { ROUTES, SITE_URL, STANDALONE_ROUTES, languageAlternates, localizedUrl }
 
 export const dynamic = "force-static";
 
+function priorityFor(path: string): number {
+  if (path === "") return 1.0;
+  if (path === "trust") return 0.85;
+  if (path.startsWith("work/")) return 0.8;
+  return 0.3;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   const entries: MetadataRoute.Sitemap = [];
@@ -13,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: localizedUrl(locale, path),
         lastModified,
         changeFrequency: "monthly",
-        priority: path === "" ? 1.0 : 0.3,
+        priority: priorityFor(path),
         alternates: { languages: languageAlternates(path) },
       });
     }

@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { fontVariables } from "@/lib/fonts";
+import { THEME_COLORS, THEME_INIT_SCRIPT } from "@/lib/theme";
 import { COMPANY, FOUNDER, FOUNDER_ID, ORG_ID, SITE_URL, WEBSITE_ID, isLocale } from "@/lib/site";
 import "../globals.css";
 
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export const viewport: Viewport = {
-  themeColor: "#f6f4ef",
+  themeColor: THEME_COLORS,
 };
 
 /** Organization entity shared by every localized page. */
@@ -57,6 +58,7 @@ const orgGraph = {
       image: `${SITE_URL}/og-image.png`,
       email: COMPANY.email,
       foundingDate: COMPANY.foundingDate,
+      vatID: COMPANY.vatId,
       address: {
         "@type": "PostalAddress",
         streetAddress: `${COMPANY.careOf}, ${COMPANY.street}`,
@@ -67,10 +69,14 @@ const orgGraph = {
       },
       identifier: [
         { "@type": "PropertyValue", propertyID: "CH-UID", value: COMPANY.uid },
+        { "@type": "PropertyValue", propertyID: "CH-MWST", value: COMPANY.vatId },
         { "@type": "PropertyValue", propertyID: "Handelsregister Zürich", value: COMPANY.registerNumber },
       ],
       areaServed: [
         { "@type": "Country", name: "Switzerland" },
+        { "@type": "City", name: "Zürich" },
+        { "@type": "City", name: "Zug" },
+        { "@type": "City", name: "Lugano" },
         { "@type": "Place", name: "Europe" },
       ],
       knowsLanguage: ["en", "it"],
@@ -79,6 +85,8 @@ const orgGraph = {
         "Cloud architecture",
         "Cloud security",
         "Information security",
+        "Operational resilience",
+        "FINMA Circular 2023/1 technical controls",
         "AWS landing zones",
         "Disaster recovery",
         "Amazon EKS",
@@ -86,6 +94,18 @@ const orgGraph = {
         "Amazon Bedrock",
         "Agentic AI",
       ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Principal-led AWS Cloud & Security Engagements",
+        itemListElement: [
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "AWS Security & Resilience Review" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Live Failover Drill & Auditor Evidence Pack" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "AWS Landing Zone Foundation" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Edge Security Migration & Credential-less OIDC Delivery" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Governed Agentic Engineering Pilot (Amazon Bedrock)" } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Fractional Principal Architect Retainer & Workshops" } },
+        ],
+      },
       founder: {
         "@type": "Person",
         "@id": FOUNDER_ID,
@@ -118,7 +138,10 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={fontVariables}>
+    <html lang={locale} className={`dark ${fontVariables}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <JsonLd data={orgGraph} />
         <Header locale={locale} />

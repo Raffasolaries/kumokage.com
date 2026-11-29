@@ -2,17 +2,18 @@
 // main module as an entrypoint, so constants and helpers live here). The static export in ./out
 // is served through the ASSETS binding; the Worker runs first (assets.run_worker_first) to add
 // what static files cannot:
-//   www.kumokage.com/*  → 301 https://kumokage.com/*
+//   www.kumokage.com/*, kumokage.ch/*, www.kumokage.ch/* → 301 https://kumokage.com/*
 //   /                   → 302 /en | /de | /it, chosen from Accept-Language
 //   every response      → security headers; immutable caching for hashed /_next/static/ files
 // Legacy paths kept for the Google OAuth app: /privacy, /workspace-mcp, /logo.svg (plain assets).
 
 export const CANONICAL_HOST = "kumokage.com";
+export const REDIRECT_HOSTS = new Set(["www.kumokage.com", "kumokage.ch", "www.kumokage.ch"]);
 export const LOCALES = ["en", "de", "it"];
 export const DEFAULT_LOCALE = "en";
 
 export const SECURITY_HEADERS = {
-  "strict-transport-security": "max-age=31536000",
+  "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
   "x-content-type-options": "nosniff",
   "referrer-policy": "strict-origin-when-cross-origin",
   "x-frame-options": "DENY",
@@ -48,8 +49,9 @@ function withHeaders(response, extra = {}) {
 export async function handle(request, env) {
   const url = new URL(request.url);
 
-  if (url.hostname === `www.${CANONICAL_HOST}`) {
+  if (REDIRECT_HOSTS.has(url.hostname)) {
     url.hostname = CANONICAL_HOST;
+    url.protocol = "https:";
     return Response.redirect(url.toString(), 301);
   }
 
