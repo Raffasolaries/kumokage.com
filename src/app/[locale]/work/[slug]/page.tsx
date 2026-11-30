@@ -120,7 +120,7 @@ export default async function CaseNotePage({
   const mailtoSubject = encodeURIComponent(item("title"));
 
   return (
-    <article className="mx-auto max-w-4xl px-5 pb-24 pt-16 sm:px-8">
+    <article className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-14">
       <JsonLd data={articleLd} />
 
       <Link
@@ -192,7 +192,7 @@ export default async function CaseNotePage({
       <p className="mt-10 text-xs text-slate">{t("confidentialityNote")}</p>
 
       {/* CTA */}
-      <section className="mt-12 rounded-lg border border-rule bg-surface p-8">
+      <section className="mt-10 sm:mt-12 rounded-lg border border-rule bg-surface p-6 sm:p-8">
         <h2 className="text-xl font-semibold text-fg">{t("ctaTitle")}</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink">{t("ctaText")}</p>
         <div className="mt-6 flex flex-wrap gap-3">

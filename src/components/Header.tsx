@@ -26,11 +26,11 @@ export async function Header({ locale }: { locale: Locale }) {
       >
         {t("skip")}
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-8">
         <Link href={`/${locale}`} className="shrink-0">
           <Logo label={t("home")} />
         </Link>
-        <div className="flex items-center gap-4 sm:gap-5">
+        <div className="flex items-center gap-2 sm:gap-5 shrink-0">
           <nav aria-label={t("main")} className="hidden items-center gap-5 text-sm text-ink md:flex">
             {items.map((item) => (
               <Link key={item.href} href={item.href} className="transition-colors hover:text-aizome">
@@ -38,7 +38,7 @@ export async function Header({ locale }: { locale: Locale }) {
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-2 border-l border-rule/80 pl-3 sm:pl-4">
+          <div className="flex items-center gap-1 sm:gap-2 border-l border-rule/80 pl-2 sm:pl-4">
             <ThemeToggle />
             <LocaleSwitcher label={t("language")} />
             <MobileNav items={items} menuLabel={t("menu")} closeLabel={t("closeMenu")} />

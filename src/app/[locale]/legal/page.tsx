@@ -26,7 +26,7 @@ export default async function LegalPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations("legal");
 
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-24 pt-16 sm:px-8">
+    <article className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-14">
       <span className="rule-accent" aria-hidden="true" />
       <p className="eyebrow mt-4">{t("eyebrow")}</p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{t("title")}</h1>

@@ -11,7 +11,7 @@ export async function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="border-t border-rule bg-canvas">
-      <div className="mx-auto max-w-6xl px-5 py-12 text-sm text-slate sm:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-slate sm:px-8 sm:py-12">
         <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
           <div>
             <Logo label={COMPANY.name} />

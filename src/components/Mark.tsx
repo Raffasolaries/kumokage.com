@@ -30,9 +30,11 @@ export function Mark({ alt = "", className = "" }: { alt?: string; className?: s
 /** Mark plus the letter-spaced wordmark. */
 export function Logo({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-3" aria-label={label}>
-      <Mark className="h-7 w-auto" />
-      <span className="text-[0.82rem] font-semibold tracking-[0.28em] text-fg">KUMOKAGE</span>
+    <span className="inline-flex items-center gap-2 sm:gap-3" aria-label={label}>
+      <Mark className="h-6 sm:h-7 w-auto" />
+      <span className="text-[0.74rem] sm:text-[0.82rem] font-semibold tracking-[0.18em] sm:tracking-[0.28em] text-fg">
+        KUMOKAGE
+      </span>
     </span>
   );
 }
