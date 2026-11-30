@@ -91,41 +91,41 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         >
           雲影
         </span>
-        <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-16 sm:px-8 sm:pb-24 sm:pt-24">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
+        <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-8 sm:pb-20 sm:pt-16 lg:pb-24 lg:pt-24">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
             <div>
               <span className="rule-accent" aria-hidden="true" />
-              <p className="eyebrow mt-4">{t("hero.eyebrow")}</p>
-              <h1 className="mt-4 text-4xl font-semibold leading-[1.07] tracking-tight text-fg sm:text-6xl">
+              <p className="eyebrow mt-3.5 sm:mt-4">{t("hero.eyebrow")}</p>
+              <h1 className="mt-3 sm:mt-4 text-[2.15rem] font-semibold leading-[1.08] tracking-tight text-fg sm:text-5xl lg:text-6xl">
                 {t("hero.title")}
               </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink sm:text-xl">{t("hero.lead")}</p>
-              <div className="mt-10 flex flex-wrap items-center gap-3">
+              <p className="mt-4 sm:mt-6 max-w-2xl text-base leading-relaxed text-ink sm:text-xl">{t("hero.lead")}</p>
+              <div className="mt-7 sm:mt-10 flex flex-wrap items-center gap-3">
                 <a
                   href={`/${locale}#contact`}
-                  className="inline-flex items-center gap-2 rounded-md bg-fg px-6 py-3 text-sm font-medium text-canvas transition-colors hover:bg-aizome hover:text-sumi"
+                  className="inline-flex items-center gap-2 rounded-md bg-fg px-5 sm:px-6 py-2.5 sm:py-3 text-sm font-medium text-canvas transition-colors hover:bg-aizome hover:text-sumi"
                 >
                   {t("hero.ctaContact")}
                   <ArrowIcon />
                 </a>
                 <a
                   href={pdfHref}
-                  className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface/70 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-aizome hover:text-aizome"
+                  className="inline-flex items-center gap-2 rounded-md border border-rule bg-surface/70 px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium text-fg transition-colors hover:border-aizome hover:text-aizome"
                 >
                   <DownloadIcon />
                   {t("hero.ctaPdf")}
                 </a>
               </div>
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-rule/70 pt-6 font-mono text-xs text-slate">
+              <div className="mt-7 sm:mt-10 flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2 border-t border-rule/70 pt-5 sm:pt-6 font-mono text-xs text-slate">
                 <span>{t("hero.trust1")}</span>
-                <span aria-hidden="true" className="text-rule">·</span>
+                <span aria-hidden="true" className="hidden text-rule sm:inline">·</span>
                 <span>{t("hero.trust2")}</span>
-                <span aria-hidden="true" className="text-rule">·</span>
+                <span aria-hidden="true" className="hidden text-rule sm:inline">·</span>
                 <span>{t("hero.trust3")}</span>
               </div>
             </div>
             <div className="flex justify-center lg:justify-end">
-              <Mark alt={t("hero.markAlt")} className="w-full max-w-md drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)]" />
+              <Mark alt={t("hero.markAlt")} className="w-44 sm:w-72 lg:w-full lg:max-w-md drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)]" />
             </div>
           </div>
         </div>
@@ -133,11 +133,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Swiss regulated & high-uptime focus */}
       <section id="switzerland" className="border-t border-rule bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-20">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <Eyebrow>{t("swiss.eyebrow")}</Eyebrow>
-              <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+              <h2 className="mt-2.5 sm:mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
                 {t("swiss.title")}
               </h2>
             </div>
@@ -149,12 +149,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <ArrowIcon />
             </Link>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-7 sm:mt-10 grid gap-4 sm:gap-6 md:grid-cols-3">
             {SWISS_PILLARS.map((key) => (
-              <div key={key} className="rounded-lg border border-rule bg-panel/60 p-6">
+              <div key={key} className="rounded-lg border border-rule bg-panel/60 p-5 sm:p-6">
                 <p className="font-mono text-xs text-aizome">{t(`swiss.items.${key}.tag`)}</p>
-                <h3 className="mt-2.5 text-base font-semibold text-fg">{t(`swiss.items.${key}.title`)}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-ink">{t(`swiss.items.${key}.text`)}</p>
+                <h3 className="mt-2 text-base font-semibold text-fg">{t(`swiss.items.${key}.title`)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink">{t(`swiss.items.${key}.text`)}</p>
               </div>
             ))}
           </div>
@@ -163,19 +163,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* What we do + at a glance */}
       <section id="services" className="border-t border-rule">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-20">
           <Eyebrow>{t("services.eyebrow")}</Eyebrow>
-          <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+          <h2 className="mt-2.5 sm:mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
             {t("services.title")}
           </h2>
-          <div className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 sm:mt-12 grid gap-x-10 gap-y-7 sm:gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((key) => (
-              <div key={key} className="border-t border-rule pt-5">
+              <div key={key} className="border-t border-rule pt-4 sm:pt-5">
                 <h3 className="text-base font-semibold text-fg">{t(`services.items.${key}.title`)}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink">{t(`services.items.${key}.text`)}</p>
               </div>
             ))}
-            <aside className="rounded-lg border border-rule bg-surface p-6">
+            <aside className="rounded-lg border border-rule bg-surface p-5 sm:p-6">
               <Eyebrow>{t("glance.eyebrow")}</Eyebrow>
               <dl className="mt-4 space-y-3 text-sm">
                 {GLANCE.map((key) => (
@@ -192,22 +192,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Productised Engagement Modules */}
       <section id="offers" className="border-t border-rule bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-20">
           <Eyebrow>{t("offers.eyebrow")}</Eyebrow>
-          <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+          <h2 className="mt-2.5 sm:mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
             {t("offers.title")}
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate">{t("offers.subtitle")}</p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 sm:mt-10 grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {OFFERS.map((key) => {
               const subject = encodeURIComponent(t(`offers.items.${key}.subject`));
               return (
                 <article
                   key={key}
-                  className="flex flex-col justify-between rounded-lg border border-rule bg-canvas/80 p-6 transition-colors hover:border-aizome/60"
+                  className="flex flex-col justify-between rounded-lg border border-rule bg-canvas/80 p-5 sm:p-6 transition-colors hover:border-aizome/60"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                       <span className="text-aizome">{t(`offers.items.${key}.stage`)}</span>
                       <span className="text-slate">{t(`offers.items.${key}.duration`)}</span>
                     </div>
@@ -234,17 +234,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Track record */}
       <section id="record" className="border-t border-rule">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-20">
           <Eyebrow>{t("record.eyebrow")}</Eyebrow>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-6 sm:mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {RECORD.map((key) => (
-              <li key={key} className="rounded-lg border border-rule bg-surface p-6">
-                <p className="text-4xl font-semibold tracking-tight text-fg">{t(`record.items.${key}.value`)}</p>
-                <p className="mt-3 text-sm leading-relaxed text-ink">{t(`record.items.${key}.text`)}</p>
+              <li key={key} className="rounded-lg border border-rule bg-surface p-4 sm:p-6">
+                <p className="text-2xl sm:text-4xl font-semibold tracking-tight text-fg">{t(`record.items.${key}.value`)}</p>
+                <p className="mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed text-ink">{t(`record.items.${key}.text`)}</p>
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-l-2 border-aizome pl-4">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-l-2 border-aizome pl-4">
             <p className="text-sm text-ink">{t("record.drill")}</p>
             <Link
               href={`/${locale}/work/live-failover-drill`}
@@ -258,20 +258,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Selected engagements + Case Notes */}
       <section id="work" className="border-t border-rule bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-20">
           <Eyebrow>{t("work.eyebrow")}</Eyebrow>
-          <h2 className="mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+          <h2 className="mt-2.5 sm:mt-3 max-w-3xl text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
             {t("work.title")}
           </h2>
           <p className="mt-3 max-w-3xl text-sm text-slate">{t("work.note")}</p>
 
           {/* Featured Case Note Cards */}
-          <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          <div className="mt-7 sm:mt-10 grid gap-4 sm:gap-5 sm:grid-cols-2">
             {CASE_SLUGS.map((slug) => (
               <Link
                 key={slug}
                 href={`/${locale}/work/${slug}`}
-                className="group flex flex-col justify-between rounded-lg border border-rule bg-canvas/85 p-6 transition-colors hover:border-aizome/70"
+                className="group flex flex-col justify-between rounded-lg border border-rule bg-canvas/85 p-5 sm:p-6 transition-colors hover:border-aizome/70"
               >
                 <div>
                   <p className="font-mono text-xs text-aizome">{t(`cases.items.${slug}.tag`)}</p>
@@ -280,20 +280,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-ink">{t(`cases.items.${slug}.summary`)}</p>
                 </div>
-                <div className="mt-5 flex items-center justify-between border-t border-rule/70 pt-3 font-mono text-xs">
+                <div className="mt-5 flex flex-col gap-1.5 border-t border-rule/70 pt-3 font-mono text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                   <span className="text-slate">{t(`cases.items.${slug}.metric`)}</span>
-                  <span className="text-aizome group-hover:text-aizome-hover">{t("cases.readNote")} →</span>
+                  <span className="shrink-0 whitespace-nowrap text-aizome group-hover:text-aizome-hover">{t("cases.readNote")} →</span>
                 </div>
               </Link>
             ))}
           </div>
 
           {/* Full engagement log */}
-          <ol className="mt-14 divide-y divide-rule border-y border-rule">
+          <ol className="mt-10 sm:mt-14 divide-y divide-rule border-y border-rule">
             {WORK.map((key) => {
               const caseSlug = WORK_TO_CASE[key];
               return (
-                <li key={key} className="grid gap-3 py-8 md:grid-cols-[11rem_1fr] md:gap-8">
+                <li key={key} className="grid gap-2.5 py-6 sm:gap-3 sm:py-8 md:grid-cols-[11rem_1fr] md:gap-8">
                   <p className="font-mono text-xs text-slate">{t(`work.items.${key}.period`)}</p>
                   <div>
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -301,15 +301,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       {caseSlug ? (
                         <Link
                           href={`/${locale}/work/${caseSlug}`}
-                          className="font-mono text-xs text-aizome transition-colors hover:text-aizome-hover"
+                          className="shrink-0 whitespace-nowrap font-mono text-xs text-aizome transition-colors hover:text-aizome-hover"
                         >
                           {t("cases.readNote")} →
                         </Link>
                       ) : null}
                     </div>
                     <p className="mt-1 text-sm text-aizome">{t(`work.items.${key}.client`)}</p>
-                    <p className="mt-4 text-sm leading-relaxed text-ink">{t(`work.items.${key}.text`)}</p>
-                    <p className="mt-4 font-mono text-xs text-slate">{STACKS[key].join(" · ")}</p>
+                    <p className="mt-3 sm:mt-4 text-sm leading-relaxed text-ink">{t(`work.items.${key}.text`)}</p>
+                    <p className="mt-3 sm:mt-4 font-mono text-xs leading-relaxed text-slate">{STACKS[key].join(" · ")}</p>
                   </div>
                 </li>
               );
@@ -320,11 +320,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* How we work + Trust / B2B Bridge */}
       <section id="how" className="border-t border-rule">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.2fr_1fr]">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-12 lg:py-20">
           <div>
             <Eyebrow>{t("how.eyebrow")}</Eyebrow>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">{t("how.title")}</h2>
-            <ul className="mt-8 space-y-3.5 text-sm leading-relaxed text-ink">
+            <h2 className="mt-2.5 sm:mt-3 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">{t("how.title")}</h2>
+            <ul className="mt-6 sm:mt-8 space-y-3 sm:space-y-3.5 text-sm leading-relaxed text-ink">
               {HOW.map((key) => (
                 <li key={key} className="flex gap-3">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-aizome" aria-hidden="true" />
@@ -333,10 +333,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               ))}
             </ul>
           </div>
-          <aside className="flex flex-col justify-between rounded-lg border border-rule bg-surface p-7">
+          <aside className="flex flex-col justify-between rounded-lg border border-rule bg-surface p-5 sm:p-7">
             <div>
               <Eyebrow>{t("trustCard.eyebrow")}</Eyebrow>
-              <h3 className="mt-3 text-xl font-semibold text-fg">{t("trustCard.title")}</h3>
+              <h3 className="mt-2.5 sm:mt-3 text-xl font-semibold text-fg">{t("trustCard.title")}</h3>
               <p className="mt-3 text-sm leading-relaxed text-ink">{t("trustCard.text")}</p>
               <ul className="mt-5 space-y-2 font-mono text-xs text-slate">
                 <li>· {t("trustCard.fact1")}</li>
@@ -344,7 +344,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <li>· {t("trustCard.fact3")}</li>
               </ul>
             </div>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-6 sm:mt-7 flex flex-wrap gap-2.5 sm:gap-3">
               <Link
                 href={`/${locale}/trust`}
                 className="inline-flex items-center gap-2 rounded-md bg-fg px-4 py-2.5 text-xs font-medium text-canvas transition-colors hover:bg-aizome hover:text-sumi"
@@ -373,8 +373,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* Founder */}
       <section id="founder" className="border-t border-rule bg-surface">
-        <div className="mx-auto grid max-w-6xl items-start gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.35fr_1fr]">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+        <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.35fr_1fr] lg:gap-12 lg:py-20">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
             <picture className="shrink-0">
               <source srcSet="/founder-portrait.webp" type="image/webp" />
               <img
@@ -383,15 +383,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 width={880}
                 height={1100}
                 loading="lazy"
-                className="h-44 w-36 rounded-lg border border-rule object-cover sm:h-56 sm:w-44"
+                className="h-40 w-32 rounded-lg border border-rule object-cover sm:h-56 sm:w-44"
               />
             </picture>
             <div>
               <Eyebrow>{t("founder.eyebrow")}</Eyebrow>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">{t("founder.name")}</h2>
+              <h2 className="mt-2.5 sm:mt-3 text-2xl font-semibold tracking-tight text-fg sm:text-3xl">{t("founder.name")}</h2>
               <p className="mt-1 text-sm font-medium text-aizome">{t("founder.role")}</p>
-              <p className="mt-5 text-sm leading-relaxed text-ink sm:text-base">{t("founder.bio")}</p>
-              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+              <p className="mt-4 sm:mt-5 text-sm leading-relaxed text-ink sm:text-base">{t("founder.bio")}</p>
+              <div className="mt-5 sm:mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
                 <a href={FOUNDER.linkedin} target="_blank" rel="noopener noreferrer" className="text-aizome hover:text-aizome-hover">
                   {t("founder.linkedin")} ↗
                 </a>
@@ -405,7 +405,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </div>
           </div>
 
-          <div className="rounded-lg border border-rule bg-canvas/80 p-6 text-sm">
+          <div className="rounded-lg border border-rule bg-canvas/80 p-5 sm:p-6 text-sm">
             <Eyebrow>{t("founder.certsTitle")}</Eyebrow>
             <ul className="mt-4 space-y-2">
               {certifications.map((c) => (
@@ -438,26 +438,26 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* The name */}
       <section className="border-t border-rule">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-16 sm:flex-row sm:items-center sm:gap-12 sm:px-8">
-          <p className="shrink-0 text-5xl font-light tracking-[0.3em] text-aizome/80" lang="ja" aria-hidden="true">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-12 sm:flex-row sm:items-center sm:gap-12 sm:px-8 sm:py-16">
+          <p className="shrink-0 text-4xl sm:text-5xl font-light tracking-[0.28em] text-aizome/80" lang="ja" aria-hidden="true">
             雲影
           </p>
           <div>
             <Eyebrow>{t("name.eyebrow")}</Eyebrow>
-            <p className="mt-2 text-lg leading-relaxed text-ink">{t("name.text")}</p>
+            <p className="mt-2 text-base sm:text-lg leading-relaxed text-ink">{t("name.text")}</p>
           </div>
         </div>
       </section>
 
       {/* Contact */}
       <section id="contact" className="border-t border-rule bg-surface">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.3fr_1fr] lg:gap-12 lg:py-20">
           <div>
             <Eyebrow>{t("contact.eyebrow")}</Eyebrow>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-fg sm:text-4xl">{t("contact.title")}</h2>
-            <p className="mt-5 max-w-xl leading-relaxed text-ink">{t("contact.text")}</p>
+            <h2 className="mt-2.5 sm:mt-3 text-2xl font-semibold tracking-tight text-fg sm:text-4xl">{t("contact.title")}</h2>
+            <p className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-base leading-relaxed text-ink">{t("contact.text")}</p>
 
-            <ol className="mt-8 grid gap-4 sm:grid-cols-3">
+            <ol className="mt-6 sm:mt-8 grid gap-3 sm:gap-4 sm:grid-cols-3">
               {NEXT_STEPS.map((step, i) => (
                 <li key={step} className="rounded-lg border border-rule bg-canvas/80 p-4">
                   <p className="font-mono text-xs text-aizome">0{i + 1}</p>
@@ -472,14 +472,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </p>
           </div>
 
-          <div className="flex flex-col justify-between gap-6 rounded-lg border border-rule bg-canvas p-7 text-sm">
+          <div className="flex flex-col justify-between gap-6 rounded-lg border border-rule bg-canvas p-5 sm:p-7 text-sm">
             <div className="space-y-5">
               <div>
                 <p className="eyebrow">{t("contact.email")}</p>
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <a
                     href={mailto}
-                    className="text-lg font-medium text-fg underline decoration-aizome/50 underline-offset-4 transition-colors hover:text-aizome hover:decoration-aizome"
+                    className="break-all sm:break-normal text-base sm:text-lg font-medium text-fg underline decoration-aizome/50 underline-offset-4 transition-colors hover:text-aizome hover:decoration-aizome"
                   >
                     {FOUNDER.email}
                   </a>

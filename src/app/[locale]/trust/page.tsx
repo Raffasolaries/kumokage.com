@@ -49,7 +49,7 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
   };
 
   return (
-    <article className="mx-auto max-w-5xl px-5 pb-24 pt-16 sm:px-8">
+    <article className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-14">
       <JsonLd data={breadcrumbLd} />
       <span className="rule-accent" aria-hidden="true" />
       <p className="eyebrow mt-4">{t("eyebrow")}</p>
@@ -80,7 +80,7 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
       </div>
 
       {/* Swiss B2B Supplier Facts */}
-      <section className="mt-16">
+      <section className="mt-10 sm:mt-16">
         <p className="eyebrow">{t("supplier.eyebrow")}</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-fg">{t("supplier.title")}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate">{t("supplier.subtitle")}</p>
@@ -114,7 +114,7 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Security & Data-Handling Statement */}
-      <section className="mt-16">
+      <section className="mt-10 sm:mt-16">
         <p className="eyebrow">{t("security.eyebrow")}</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight text-fg">{t("security.title")}</h2>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate">{t("security.subtitle")}</p>
@@ -130,7 +130,7 @@ export default async function TrustPage({ params }: { params: Promise<{ locale: 
       </section>
 
       {/* Onboarding pack CTA */}
-      <section className="mt-16 rounded-lg border border-rule bg-surface p-8">
+      <section className="mt-10 sm:mt-16 rounded-lg border border-rule bg-surface p-6 sm:p-8">
         <p className="eyebrow">{t("onboarding.eyebrow")}</p>
         <h2 className="mt-2 text-xl font-semibold text-fg">{t("onboarding.title")}</h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink">{t("onboarding.text")}</p>
