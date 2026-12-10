@@ -43,7 +43,8 @@ export const capabilityStatementFor = (locale: Locale) =>
 export const CASE_SLUGS = [
   "edge-security-migration",
   "live-failover-drill",
-  "compliance-archive-incident-response",
+  "ucapital24-landing-zone-finops",
+  "ucapital24-immutable-archive",
   "governed-agentic-platform",
 ] as const;
 export type CaseSlug = (typeof CASE_SLUGS)[number];
@@ -51,6 +52,9 @@ export type CaseSlug = (typeof CASE_SLUGS)[number];
 export function isCaseSlug(value: string): value is CaseSlug {
   return (CASE_SLUGS as readonly string[]).includes(value);
 }
+
+/** Case notes that name the client, each backed by the client's written permission (UCapital24: CEO, Dec 2026). */
+export const NAMED_CASES: readonly CaseSlug[] = ["ucapital24-landing-zone-finops", "ucapital24-immutable-archive"];
 
 /** Localized routes, without the locale prefix ("" = home). No trailing slashes. */
 export const ROUTES = [

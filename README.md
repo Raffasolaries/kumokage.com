@@ -39,7 +39,7 @@ The Worker owns the custom domains `kumokage.com` and `www.kumokage.com`; wrangl
 |---|---|
 | `/en`, `/de`, `/it` | Company home page |
 | `/{locale}/trust` | Swiss B2B supplier facts (UID/MWST, active IT PI cover) and security & data-handling statement |
-| `/{locale}/work/{slug}` | Anonymised case notes (`edge-security-migration`, `live-failover-drill`, `compliance-archive-incident-response`, `governed-agentic-platform`) |
+| `/{locale}/work/{slug}` | Case notes: anonymised (`edge-security-migration`, `live-failover-drill`, `governed-agentic-platform`) and named with the client's written permission (`ucapital24-landing-zone-finops`, `ucapital24-immutable-archive`). The retired `compliance-archive-incident-response` 301-redirects to `ucapital24-immutable-archive` (`MOVED_PATHS` in `worker/edge.mjs`). |
 | `/{locale}/legal` | Legal notice (Impressum) and Swiss nDSG privacy notice for the website |
 | `/privacy` | Privacy policy of the **Workspace MCP Servers** Google OAuth app (English). Google Auth Platform branding points here: keep the path and the wording. |
 | `/workspace-mcp` | Description of the Workspace MCP Servers app (English) |
@@ -49,7 +49,7 @@ The Worker owns the custom domains `kumokage.com` and `www.kumokage.com`; wrangl
 
 ## Content rules
 
-- Every public claim must be traceable to the fact register of the Kumokage launch kit. Current clients are described, never named; no pricing or internal go-to-market content.
+- Every public claim must be traceable to the fact register of the Kumokage launch kit. Current clients are described, never named, unless they have given written permission: list those case notes in `NAMED_CASES` (`src/lib/site.ts`) with the date of the permission. UCapital24 agreed in December 2026. No pricing or internal go-to-market content. Security incidents are never published.
 - AWS first. Microsoft Azure, Google Cloud and Alibaba Cloud appear only as *planned* until a certification or delivered engagement backs each one.
 - Working languages are English and Italian (the German pages are a courtesy). No phone number on this site.
 - Credentials: four AWS certifications plus two AWS badges, linked by their canonical Credly IDs in `src/lib/credentials.ts`. Company facts (UID, register, address) live in `src/lib/site.ts`; all copy in `src/messages/{en,de,it}.json`.

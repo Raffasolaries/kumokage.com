@@ -5,12 +5,19 @@
 //   www.kumokage.com/*, kumokage.ch/*, www.kumokage.ch/* → 301 https://kumokage.com/*
 //   /                   → 302 /en | /de | /it, chosen from Accept-Language
 //   every response      → security headers; immutable caching for hashed /_next/static/ files
+//   retired case notes  → 301 to the page that replaced them (MOVED_PATHS), in every locale
 // Legacy paths kept for the Google OAuth app: /privacy, /workspace-mcp, /logo.svg (plain assets).
 
 export const CANONICAL_HOST = "kumokage.com";
 export const REDIRECT_HOSTS = new Set(["www.kumokage.com", "kumokage.ch", "www.kumokage.ch"]);
 export const LOCALES = ["en", "de", "it"];
 export const DEFAULT_LOCALE = "en";
+
+/** Retired pages (path after the locale) and the page that replaced them. */
+export const MOVED_PATHS = {
+  // Dec 2026: the anonymised archive note was replaced by the named UCapital24 case note.
+  "work/compliance-archive-incident-response": "work/ucapital24-immutable-archive",
+};
 
 export const SECURITY_HEADERS = {
   "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
@@ -68,6 +75,13 @@ export async function handle(request, env) {
         status: 302,
         headers: { location: `/${locale}`, "cache-control": "private, no-store", vary: "Accept-Language" },
       }),
+    );
+  }
+
+  const moved = url.pathname.match(/^\/(en|de|it)\/(.+?)\/?$/);
+  if (moved && MOVED_PATHS[moved[2]]) {
+    return withHeaders(
+      new Response(null, { status: 301, headers: { location: `/${moved[1]}/${MOVED_PATHS[moved[2]]}` } }),
     );
   }
 

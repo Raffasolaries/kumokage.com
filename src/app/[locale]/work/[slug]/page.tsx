@@ -9,6 +9,7 @@ import {
   COMPANY,
   FOUNDER,
   FOUNDER_ID,
+  NAMED_CASES,
   ORG_ID,
   isCaseSlug,
   isLocale,
@@ -44,14 +45,29 @@ const CASE_STACKS: Record<CaseSlug, string[]> = {
     "Route 53",
     "Amazon MQ",
   ],
-  "compliance-archive-incident-response": [
+  "ucapital24-landing-zone-finops": [
+    "Terraform",
     "AWS Control Tower",
     "IAM Identity Center",
-    "Amazon S3 Object Lock",
-    "AWS KMS",
     "Security Hub",
-    "Route 53",
-    "SPF / DKIM / DMARC",
+    "AWS Backup",
+    "GitLab OIDC",
+    "Amazon MSK",
+    "Amazon OpenSearch Service",
+    "Amazon ECS on Fargate",
+    "Amazon Aurora",
+    "AWS Cloud WAN",
+    "AWS Cost Explorer",
+  ],
+  "ucapital24-immutable-archive": [
+    "Terraform",
+    "Amazon S3 Object Lock",
+    "S3 Glacier Deep Archive",
+    "AWS Lambda",
+    "Amazon DynamoDB",
+    "AWS KMS",
+    "Amazon SQS",
+    "IAM Identity Center",
     "Google Workspace",
   ],
   "governed-agentic-platform": [
@@ -189,7 +205,9 @@ export default async function CaseNotePage({
         </section>
       </div>
 
-      <p className="mt-10 text-xs text-slate">{t("confidentialityNote")}</p>
+      <p className="mt-10 text-xs text-slate">
+        {NAMED_CASES.includes(slug) ? t("namedNote") : t("confidentialityNote")}
+      </p>
 
       {/* CTA */}
       <section className="mt-10 sm:mt-12 rounded-lg border border-rule bg-surface p-6 sm:p-8">
