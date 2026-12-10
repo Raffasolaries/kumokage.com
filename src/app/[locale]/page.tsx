@@ -39,7 +39,7 @@ const NEXT_STEPS = ["reply", "call", "nda"] as const;
 const WORK_TO_CASE: Partial<Record<(typeof WORK)[number], CaseSlug>> = {
   gaming: "edge-security-migration",
   iot: "governed-agentic-platform",
-  fintech: "compliance-archive-incident-response",
+  fintech: "ucapital24-landing-zone-finops",
 };
 
 const STACKS: Record<(typeof WORK)[number], string[]> = {

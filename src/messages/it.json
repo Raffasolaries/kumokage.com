@@ -180,7 +180,7 @@
       },
       "domains": {
         "value": "10",
-        "text": "domini e-mail protetti con SPF, DKIM e DMARC dopo un attacco di brand impersonation"
+        "text": "domini e-mail protetti con SPF, DKIM e DMARC"
       }
     },
     "drill": "Disaster recovery multi-regione per EKS, Aurora e Valkey realizzato come un unico workflow parametrico e validato con un failover reale.",
@@ -189,7 +189,7 @@
   "work": {
     "eyebrow": "Incarichi selezionati guidati dal nostro fondatore",
     "title": "Dimostrati in produzione, documentati nel rispetto della riservatezza.",
-    "note": "I clienti attuali sono descritti, non nominati. I lavori precedenti a ottobre 2026 sono stati svolti tramite Aspect Solutions Unipessoal Lda o come dipendente o consulente delle società indicate.",
+    "note": "I clienti attuali sono descritti, non nominati, salvo loro consenso scritto. I lavori precedenti a ottobre 2026 sono stati svolti tramite Aspect Solutions Unipessoal Lda o come dipendente o consulente delle società indicate.",
     "items": {
       "gaming": {
         "period": "mar 2026 – oggi",
@@ -206,8 +206,8 @@
       "fintech": {
         "period": "ago 2023 – oggi",
         "title": "Piattaforma cloud, archivio di compliance e security operations",
-        "client": "Gruppo fintech regolamentato FCA",
-        "text": "Landing zone Control Tower con Security Hub e SSO di Google Workspace in IAM Identity Center; CI/CD GitLab OIDC; microservizi ECS per dati di mercato in tempo reale; AppSync GraphQL; Managed Grafana. Archivio e-mail immutabile a 7 anni su S3 Object Lock (218’000 messaggi di 97 identità inattive) che ha ridotto i costi di licenza di circa il 51%. Guidata la risposta a un attacco P1 di brand impersonation, rafforzati SPF/DKIM/DMARC su dieci domini, migrazione da Microsoft 365 a Google Workspace."
+        "client": "UCapital24 S.p.A., Milano · fintech, citata con consenso",
+        "text": "Landing zone Control Tower con Security Hub e SSO di Google Workspace in IAM Identity Center; CI/CD GitLab OIDC; microservizi ECS per dati di mercato in tempo reale; AppSync GraphQL; Managed Grafana. Archivio e-mail immutabile a 7 anni su S3 Object Lock (218’000 messaggi di 97 identità inattive) che ha ridotto i costi di licenza di circa il 51%. Una pulizia di una settimana ha ridotto la spesa AWS del 29% (circa USD 72’000 l'anno). SPF/DKIM/DMARC rafforzati su dieci domini; migrazione da Microsoft 365 a Google Workspace."
       },
       "reevo": {
         "period": "gen 2024 – dic 2025",
@@ -235,6 +235,7 @@
     "sectionSwiss": "Rilevanza per il mercato svizzero",
     "sectionStack": "Stack tecnologico",
     "confidentialityNote": "I nomi dei clienti sono omessi nel rispetto delle clausole contrattuali di riservatezza. I lavori precedenti a ottobre 2026 sono stati svolti personalmente da Raffaele Sollecito tramite Aspect Solutions Unipessoal Lda.",
+    "namedNote": "UCapital24 è citata con il suo consenso scritto. I lavori precedenti a ottobre 2026 sono stati svolti personalmente da Raffaele Sollecito tramite Aspect Solutions Unipessoal Lda, e da allora tramite Kumokage GmbH.",
     "ctaTitle": "State affrontando una sfida simile di architettura o resilienza?",
     "ctaText": "Parlate direttamente con Raffaele Sollecito. Dopo una call tecnica di 30 minuti possiamo definire una review o un intervento a perimetro fisso.",
     "ctaButton": "Discuti questo pattern",
@@ -265,17 +266,29 @@
         "outcome": "L'architettura è stata validata con una vera esercitazione di failover live invece di una semplice simulazione teorica. L'esercitazione ha fatto emergere attriti reali prima di un incidente, producendo runbook IaC ripetibili ed evidenze concrete.",
         "swissRelevance": "Risponde direttamente ai requisiti della Circolare FINMA 2023/1 e di DORA in tema di test su scenari severi ma plausibili, tolleranze alle interruzioni ed evidenze verificabili."
       },
-      "compliance-archive-incident-response": {
-        "tag": "Fintech Regolamentata · Security Operations",
-        "title": "Archivio di compliance immutabile a 7 anni e contenimento di un attacco P1 di brand impersonation",
-        "summary": "Archiviazione e-mail WORM su S3 Object Lock che quasi dimezza i costi di licenza, affiancata da messa in sicurezza rapida su dieci domini.",
-        "client": "Gruppo fintech regolamentato FCA",
-        "period": "ago 2023 – oggi",
-        "metric": "≈51% costi licenza in meno (~12’000 USD/anno) · 10 domini protetti",
-        "context": "Un gruppo fintech regolamentato FCA affrontava due priorità simultanee: conservare per sette anni comunicazioni immutabili per account inattivi senza pagare licenze casella ricorrenti, e contenere immediatamente un attacco P1 attivo di brand impersonation.",
-        "architecture": "Costruito un archivio di compliance immutabile a 7 anni su Amazon S3 Object Lock con cifratura KMS, migrando 218’000 messaggi da 97 identità inattive all'interno di una landing zone Control Tower federata con Google Workspace SSO. In parallelo, guidata la risposta all'incidente P1, verificati DNS e flussi mail su dieci domini, imposti SPF, DKIM e DMARC rigorosi e completata la migrazione da Microsoft 365 a Google Workspace.",
-        "outcome": "Riduzione dei costi di licenza ricorrenti di circa il 51% (circa 12’000 USD l'anno) rafforzando la postura regolamentare. Campagna di impersonation contenuta e autenticazione e-mail blindata su tutti e dieci i domini aziendali.",
-        "swissRelevance": "Istituti finanziari, gestori patrimoniali e PMI svizzere hanno obblighi legali di conservazione stringenti (CO / Olico / FINMA) e sono bersagli frequenti di spoofing; S3 Object Lock e DMARC rigoroso uniscono risparmi misurabili e protezione audit-ready."
+      "ucapital24-landing-zone-finops": {
+        "tag": "Fintech · Landing zone e FinOps",
+        "title": "UCapital24: landing zone AWS sicura e costi AWS ridotti del 29%",
+        "summary": "Circa quindici account AWS portati sotto una landing zone governata con Control Tower, single sign-on e pipeline senza chiavi, poi una pulizia di una settimana che ha ridotto la spesa AWS del 29%.",
+        "client": "UCapital24 S.p.A., Milano · fintech, citata con consenso",
+        "period": "ago 2023 – nov 2026",
+        "metric": "−29% spesa AWS (≈ USD 72’000 l'anno)",
+        "context": "UCapital24, fintech milanese che gestisce piattaforme social finanziarie e di trading su AWS, opera circa quindici account AWS cresciuti progetto dopo progetto. Servivano governance coerente su tutti gli account, identità centralizzate, pipeline di deploy senza chiavi di accesso a lunga durata e guardrail sulla localizzazione dei dati, mentre la spesa AWS si era stabilizzata intorno a USD 21’000 al mese con diversi servizi gestiti sovradimensionati.",
+        "architecture": "L'ambiente è stato portato sotto una landing zone governata con AWS Control Tower: baseline per unità organizzativa, guardrail sulle Region, AWS Security Hub, policy di AWS Backup basate sui tag e AWS IAM Identity Center federato con Google Workspace, così ogni utente accede con la propria identità aziendale. GitLab CI/CD esegue i deploy tramite federazione OIDC in ogni account, senza credenziali statiche, e tutto è gestito come Terraform. A novembre 2026 un'analisi di costi e utilizzo ha portato a una pulizia graduale, completata in circa una settimana: due cluster Amazon MSK, diversi domini Amazon OpenSearch Service, una collection OpenSearch Serverless e un'istanza Amazon Aurora non più necessari sono stati dismessi, i workload di un account di sviluppo inutilizzato sono stati spenti, la capacità AWS Fargate è stata ridotta del 40% e la rete AWS Cloud WAN consolidata, tutto tramite Terraform con revisione dei piani e senza impatto sugli utenti in produzione.",
+        "outcome": "La spesa AWS totale è scesa da USD 20’980 a ottobre 2026 a USD 14’983 a novembre 2026: −29%, circa USD 72’000 l'anno. Amazon MSK −70%, Amazon OpenSearch Service −45%, Amazon ECS −38%, Amazon RDS −47%, AWS Cloud WAN −18%. Un'unica landing zone governata copre ora circa quindici account, con identità centralizzate, guardrail sulle Region e nessuna chiave di accesso AWS a lunga durata nelle pipeline.",
+        "swissRelevance": "Gli istituti vigilati dalla FINMA e le PMI regolamentate devono dimostrare il controllo sugli ambienti cloud esternalizzati: chi accede a cosa, dove risiedono i dati e come vengono approvate le modifiche. Una landing zone governata fornisce questa evidenza, e un'analisi disciplinata dei costi mantiene la piattaforma sostenibile mentre cresce."
+      },
+      "ucapital24-immutable-archive": {
+        "tag": "Fintech · Archivio di conformità",
+        "title": "UCapital24: archivio immutabile di 7 anni su Amazon S3 Object Lock",
+        "summary": "Un archivio WORM serverless che conserva ogni email aziendale a prova di manomissione per sette anni e ha ridotto del 51% i costi delle licenze Google Workspace.",
+        "client": "UCapital24 S.p.A., Milano · fintech, citata con consenso",
+        "period": "mag – ago 2026",
+        "metric": "−51% costi di licenza (≈ USD 12’000 l'anno)",
+        "context": "Facendo parte di un gruppo che include una società regolamentata dalla FCA, UCapital24 deve conservare le comunicazioni aziendali in forma non modificabile per sette anni. Le email degli ex dipendenti venivano conservate mantenendo attive le loro licenze Google Workspace: un approccio costoso e che non garantiva l'immutabilità.",
+        "architecture": "È stato progettato un archivio WORM (write once, read many) serverless in un account AWS dedicato ai backup, realizzato in Terraform. Il journaling di Gmail consegna ogni messaggio ad Amazon S3, dove un processore AWS Lambda lo archivia con Amazon S3 Object Lock in modalità compliance e conservazione di sette anni, cifrato con una chiave AWS KMS gestita dal cliente e indicizzato in Amazon DynamoDB. Le email delle identità inattive sono state esportate in Amazon S3 Glacier Deep Archive con lo stesso blocco. I revisori hanno accesso in sola lettura e a tempo limitato tramite un permission set di AWS IAM Identity Center con privilegi minimi, senza diritti amministrativi.",
+        "outcome": "218’600 messaggi di 97 identità inattive archiviati in modo immutabile (55 GiB compressi) e conservati fino al 2033. Costi di licenza ridotti di circa il 51%, circa USD 12’000 l'anno. Ogni nuova email viene bloccata in scrittura in modalità compliance: non può essere modificata o cancellata, nemmeno dagli amministratori, e i revisori ottengono l'accesso in pochi minuti.",
+        "swissRelevance": "Le aziende svizzere devono conservare i documenti aziendali per dieci anni (CO / OLC), e gli istituti vigilati dalla FINMA hanno ulteriori obblighi di conservazione. S3 Object Lock in modalità compliance trasforma questi obblighi in una garanzia tecnica, a una frazione del costo delle caselle email con licenza."
       },
       "governed-agentic-platform": {
         "tag": "IA Governata · Multi-Account OIDC",

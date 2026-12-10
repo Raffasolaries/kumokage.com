@@ -58,3 +58,16 @@ test("only GET and HEAD are allowed", async () => {
   assert.equal(res.status, 405);
   assert.equal(res.headers.get("allow"), "GET, HEAD");
 });
+
+test("retired case notes redirect permanently to their replacement in every locale", async () => {
+  for (const locale of ["en", "de", "it"]) {
+    for (const suffix of ["", "/"]) {
+      const res = await get(`https://kumokage.com/${locale}/work/compliance-archive-incident-response${suffix}`);
+      assert.equal(res.status, 301);
+      assert.equal(res.headers.get("location"), `/${locale}/work/ucapital24-immutable-archive`);
+      assert.equal(res.headers.get("x-frame-options"), SECURITY_HEADERS["x-frame-options"]);
+    }
+  }
+  const other = await get("https://kumokage.com/en/work/live-failover-drill");
+  assert.notEqual(other.status, 301);
+});
